@@ -25,6 +25,9 @@ internal sealed class BadgeStyleDialog : ThemedForm
     ColorButton _textColor = null!, _solidColor = null!;
     Segmented _bgKind = null!;
     GradientGrid _presets = null!;
+    Segmented _presetSource = null!;
+    TextField _presetSearch = null!;
+    Label _presetStatus = null!;
     TextField _css = null!;
     FlatButton _apply = null!, _linkWeb = null!, _linkCoolors = null!;
     Label _cssError = null!;
@@ -110,8 +113,15 @@ internal sealed class BadgeStyleDialog : ThemedForm
         _solidColor = new ColorButton();
         _solidColor.ColorChanged += (_, _) => { if (!_loading) { _st.Background = CssBackground.Hex(_solidColor.Value); Refresh(); } };
 
-        _presets = new GradientGrid(GradientPresets.All);
-        _presets.Picked += css => SetGradient(css);
+        _presets = new GradientGrid(GradientPresets.All) { VisibleRows = 5, EmptyText = I18n.T("style.presets.none") };
+        _presets.Picked += preset => SetGradient(preset.Css);
+        _presets.HoverChanged += ShowPresetStatus;
+        _presetSource = new Segmented(I18n.T("style.presets.all"), "WebGradients", "Coolors");
+        _presetSource.SelectedChanged += (_, _) => FilterPresets();
+        _presetSearch = new TextField { Placeholder = I18n.T("style.presets.search") };
+        _presetSearch.Box.TextChanged += (_, _) => FilterPresets();
+        _presetStatus = Lbl("", 9.5f, p.TextDim, InnerW, back: p.Bg);
+        _presetStatus.AutoEllipsis = true;
 
         _css = new TextField { Ltr = true, Placeholder = "linear-gradient(120deg, #f6d365 0%, #fda085 100%)" };
         _css.Box.KeyDown += (_, e) => { if (e.KeyCode == Keys.Enter) { ApplyCss(); e.SuppressKeyPress = true; } };
@@ -162,6 +172,24 @@ internal sealed class BadgeStyleDialog : ThemedForm
         AcceptButton = null;
     }
 
+    /// <summary>Dev renders: preset filter as if the user had chosen it.</summary>
+    internal void DevFilter(int source, string query) { _presetSource.Selected = source; _presetSearch.Text = query; }
+
+    void FilterPresets()
+    {
+        GradientSource? src = _presetSource.Selected switch { 1 => GradientSource.WebGradients, 2 => GradientSource.Coolors, _ => null };
+        _presets.SetFilter(src, _presetSearch.Text);
+        ShowPresetStatus(null);
+    }
+
+    /// <summary>Name of the hovered (or else the chosen) preset, or how many match.</summary>
+    void ShowPresetStatus(GradientPreset? hovered)
+    {
+        var p = hovered ?? _presets.Selected;
+        string count = I18n.T("style.presets.count", _presets.MatchCount);
+        _presetStatus.Text = p == null ? count : $"{p.Name} · {p.Source} #{p.Number:000}   ({count})";
+    }
+
     static Color Shift(Color c)
     {
         // a second colour for a new gradient: same family, noticeably lighter or darker
@@ -206,6 +234,7 @@ internal sealed class BadgeStyleDialog : ThemedForm
             _bgKind.Selected = bg.IsSolid ? 0 : 1;
             _solidColor.Value = Color.FromArgb(255, bg.FirstColor);
             _presets.SelectedCss = _st.Background;
+            ShowPresetStatus(null);
             if (!bg.IsSolid) _css.Text = bg.IsSimpleLinear ? bg.ToCss() : _st.Background;
             if (bg.IsSimpleLinear) _angle.Value = (int)Math.Round(((bg.Layers[0].Angle % 360) + 360) % 360);
             _bgOpacity.Value = _st.BackgroundOpacity;
@@ -313,12 +342,13 @@ internal sealed class BadgeStyleDialog : ThemedForm
         }
         else
         {
-            var pl = Track(Lbl(I18n.T("style.presets"), 10.5f, Theme.P.Text, InnerW, back: Theme.P.Bg));
-            y += place.Put(pl, X0, y).Height + S(8);
+            y = Row(place, y, I18n.T("style.presets"), _presetSource);
+            place.Put(_presetSearch, X0, y, InnerW, S(36)); y += S(36) + S(10);
             _presets.Columns = InnerW >= S(500) ? 8 : 6;
-            _presets.Width = InnerW;
             int gh = _presets.HeightFor(InnerW);
-            place.Put(_presets, X0, y, InnerW, gh); y += gh + S(6);
+            place.Put(_presets, X0, y, InnerW, gh); y += gh + S(8);
+            var ps = Placer.Pref(_presetStatus);
+            place.Put(_presetStatus, X0, y, InnerW, ps.Height); y += ps.Height + S(2);
             y += place.Put(Dim(I18n.T("style.presets.credit"), InnerW), X0, y).Height + S(16);
 
             y += place.Put(Track(Lbl(I18n.T("style.css"), 10.5f, Theme.P.Text, InnerW, back: Theme.P.Bg)), X0, y).Height + S(8);

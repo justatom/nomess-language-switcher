@@ -14,46 +14,6 @@ internal static class BadgeStyleDefaults
     };
 }
 
-/// <summary>Gradient presets from WebGradients.com (MIT licence, © itmeo).</summary>
-internal static class GradientPresets
-{
-    public static readonly (string Name, string Css)[] All =
-    {
-        ("Plum Plate", "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"),
-        ("Deep Blue", "linear-gradient(to right, #6a11cb 0%, #2575fc 100%)"),
-        ("Sharp Blues", "linear-gradient(to top, #00c6fb 0%, #005bea 100%)"),
-        ("Night Sky", "linear-gradient(to top, #1e3c72 0%, #1e3c72 1%, #2a5298 100%)"),
-        ("Perfect Blue", "linear-gradient(-225deg, #3D4E81 0%, #5753C9 48%, #6E7FF3 100%)"),
-        ("Morpheus Den", "linear-gradient(to top, #30cfd0 0%, #330867 100%)"),
-        ("Mind Crawl", "linear-gradient(-225deg, #473B7B 0%, #3584A7 51%, #30D2BE 100%)"),
-        ("Aqua Splash", "linear-gradient(15deg, #13547a 0%, #80d0c7 100%)"),
-        ("Grown Early", "linear-gradient(to top, #0ba360 0%, #3cba92 100%)"),
-        ("Eternal Constance", "linear-gradient(to top, #09203f 0%, #537895 100%)"),
-        ("Midnight Bloom", "linear-gradient(-20deg, #2b5876 0%, #4e4376 100%)"),
-        ("Vicious Stance", "linear-gradient(60deg, #29323c 0%, #485563 100%)"),
-        ("Premium Dark", "linear-gradient(to right, #434343 0%, black 100%)"),
-        ("Solid Stone", "linear-gradient(to right, #243949 0%, #517fa4 100%)"),
-        ("Mars Party", "linear-gradient(to top, #5f72bd 0%, #9b23ea 100%)"),
-        ("Smart Indigo", "linear-gradient(to top, #b224ef 0%, #7579ff 100%)"),
-        ("Night Call", "linear-gradient(-225deg, #AC32E4 0%, #7918F2 48%, #4801FF 100%)"),
-        ("Plum Bath", "linear-gradient(to top, #cc208e 0%, #6713d2 100%)"),
-        ("Night Party", "linear-gradient(to top, #0250c5 0%, #d43f8d 100%)"),
-        ("Magic Ray", "linear-gradient(-225deg, #FF3CAC 0%, #562B7C 52%, #2B86C5 100%)"),
-        ("Teen Party", "linear-gradient(-225deg, #FF057C 0%, #8D0B93 50%, #321575 100%)"),
-        ("Fabled Sunset", "linear-gradient(-225deg, #231557 0%, #44107A 29%, #FF1361 67%, #FFF800 100%)"),
-        ("Sugar Lollipop", "linear-gradient(-225deg, #A445B2 0%, #D41872 52%, #FF0066 100%)"),
-        ("Red Salvation", "linear-gradient(to top, #f43b47 0%, #453a94 100%)"),
-        ("Le Cocktail", "linear-gradient(45deg, #874da2 0%, #c43a30 100%)"),
-        ("Phoenix Start", "linear-gradient(to right, #f83600 0%, #f9d423 100%)"),
-        ("True Sunset", "linear-gradient(to right, #fa709a 0%, #fee140 100%)"),
-        ("Sunny Morning", "linear-gradient(120deg, #f6d365 0%, #fda085 100%)"),
-        ("Malibu Beach", "linear-gradient(to right, #4facfe 0%, #00f2fe 100%)"),
-        ("Tempting Azure", "linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%)"),
-        ("Winter Neva", "linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%)"),
-        ("North Miracle", "linear-gradient(to right, #00dbde 0%, #fc00ff 100%)"),
-    };
-}
-
 /// <summary>Draws a badge into a 32-bit bitmap with real transparency (background alpha, anti-aliased corners).</summary>
 internal static class BadgeRenderer
 {

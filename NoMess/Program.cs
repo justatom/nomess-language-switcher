@@ -121,9 +121,86 @@ internal static class Program
                     string.Join(", ", l.Stops.Select(s => $"{CssBackground.Hex(s.Color)}@{s.Pos:0.##}"))))));
         }
         File.WriteAllLines(Path.Combine(dir, "parse.txt"), lines);
+        RenderPresetSheet(dir);
+        GridSelfTest(dir);
     }
 
     /// <summary>Dev aid: save screenshots of the windows to a folder.</summary>
+    /// <summary>Dev: drive the preset grid with window messages (wheel, click, keys) and log what happened.</summary>
+    static void GridSelfTest(string dir)
+    {
+        // WinForms swaps the thread's sync context when the test form goes away; put the app's back afterwards
+        var ctx = SynchronizationContext.Current;
+        try { GridSelfTestCore(dir); }
+        finally { SynchronizationContext.SetSynchronizationContext(ctx); }
+    }
+
+    static void GridSelfTestCore(string dir)
+    {
+        [System.Runtime.InteropServices.DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr h, int msg, IntPtr w, IntPtr l);
+        var log = new List<string>();
+        using var form = new Form { ShowInTaskbar = false, StartPosition = FormStartPosition.Manual, Location = new Point(-3000, -3000), ClientSize = new Size(560, 400) };
+        var grid = new GradientGrid(GradientPresets.All) { Columns = 8, VisibleRows = 5, Location = new Point(10, 10), Size = new Size(532, 174) };
+        GradientPreset? picked = null;
+        grid.Picked += p => picked = p;
+        form.Controls.Add(grid);
+        form.Show();
+        Application.DoEvents();
+        IntPtr L(int x, int y) => (IntPtr)((y << 16) | (x & 0xFFFF));
+        IntPtr Wheel(int delta) => (IntPtr)((delta & 0xFFFF) << 16);
+        var screen = grid.PointToScreen(new Point(100, 50));
+        log.Add($"start scroll={grid.ScrollOffset} matches={grid.MatchCount}");
+        SendMessage(grid.Handle, 0x020A, Wheel(-120), L(screen.X, screen.Y));
+        log.Add($"wheel down -> scroll={grid.ScrollOffset}");
+        SendMessage(grid.Handle, 0x020A, Wheel(120), L(screen.X, screen.Y));
+        log.Add($"wheel up -> scroll={grid.ScrollOffset}");
+        SendMessage(grid.Handle, 0x020A, Wheel(120), L(screen.X, screen.Y));
+        log.Add($"wheel up at top -> scroll={grid.ScrollOffset} (should stay 0 and pass to the page)");
+        // click the third chip of the first row
+        int cx = (grid.Width - 14) / 8 * 2 + 20, cy = 15;
+        SendMessage(grid.Handle, 0x0201, (IntPtr)1, L(cx, cy));
+        SendMessage(grid.Handle, 0x0202, IntPtr.Zero, L(cx, cy));
+        log.Add($"click chip 3 -> {picked?.Source} #{picked?.Number} {picked?.Name}");
+        grid.Focus();
+        SendMessage(grid.Handle, 0x0100, (IntPtr)Keys.Right, IntPtr.Zero);
+        SendMessage(grid.Handle, 0x0100, (IntPtr)Keys.Down, IntPtr.Zero);
+        SendMessage(grid.Handle, 0x0101, (IntPtr)Keys.Enter, IntPtr.Zero);
+        log.Add($"Right, Down, Enter -> {picked?.Source} #{picked?.Number} {picked?.Name} (expect W012)");
+        SendMessage(grid.Handle, 0x0100, (IntPtr)Keys.End, IntPtr.Zero);
+        SendMessage(grid.Handle, 0x0101, (IntPtr)Keys.Enter, IntPtr.Zero);
+        log.Add($"End, Enter -> {picked?.Source} #{picked?.Number} {picked?.Name}, scroll={grid.ScrollOffset}");
+        grid.SetFilter(GradientSource.WebGradients, "#ff9a9e");
+        log.Add($"filter WebGradients '#ff9a9e' -> {grid.MatchCount} matches, scroll={grid.ScrollOffset}");
+        grid.SetFilter(null, "BLUE");
+        log.Add($"filter all 'BLUE' -> {grid.MatchCount} matches");
+        form.Close();
+        File.WriteAllLines(Path.Combine(dir, "gridtest.txt"), log);
+    }
+
+    /// <summary>Dev: every built-in gradient as a labelled chip, plus a list of any that fail to parse.</summary>
+    static void RenderPresetSheet(string dir)
+    {
+        var all = GradientPresets.All;
+        const int cols = 12, cw = 150, ch = 54, lh = 16, gap = 6;
+        int rows = (all.Length + cols - 1) / cols;
+        using var sheet = new Bitmap(cols * (cw + gap) + gap, rows * (ch + lh + gap) + gap);
+        using var g = Graphics.FromImage(sheet);
+        g.Clear(Color.White);
+        g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
+        using var font = new Font("Segoe UI", 8f);
+        var bad = new List<string>();
+        for (int i = 0; i < all.Length; i++)
+        {
+            int x = gap + i % cols * (cw + gap), y = gap + i / cols * (ch + lh + gap);
+            var bg = CssBackground.Parse(all[i].Css);
+            if (bg == null) { bad.Add($"{all[i].Source} {all[i].Number} {all[i].Name}: {all[i].Css}"); g.FillRectangle(Brushes.Red, x, y, cw, ch); }
+            else { g.SetClip(new Rectangle(x, y, cw, ch)); bg.Paint(g, new RectangleF(x, y, cw, ch)); g.ResetClip(); }
+            g.DrawString($"{(all[i].Source == GradientSource.WebGradients ? "W" : "C")}{all[i].Number:000} {all[i].Name}", font, Brushes.Black, x, y + ch);
+        }
+        sheet.Save(Path.Combine(dir, "presets.png"));
+        File.WriteAllLines(Path.Combine(dir, "presets.txt"), new[] { $"{all.Length} presets, {bad.Count} failed" }.Concat(bad));
+    }
+
     static void RenderForReview(string dir, AppConfig cfg)
     {
         RenderBadgeSheet(dir);
@@ -173,7 +250,13 @@ internal static class Program
         BadgeStyleDialog.NoHeightLimit = true;
         var layouts = LayoutSwitcher.Installed();
         var lay = layouts.FirstOrDefault(l => l.Code == "TH") ?? layouts[0];
-        Snap(new BadgeStyleDialog(new BadgeStyle { Background = GradientPresets.All[19].Css, Text = "ไทย" }, lay, cfg.BadgeShowName), $"style-gradient-{tag}.png");
+        Snap(new BadgeStyleDialog(new BadgeStyle { Background = GradientPresets.All[250].Css, Text = "ไทย" }, lay, cfg.BadgeShowName), $"style-gradient-{tag}.png");
+        var search = new BadgeStyleDialog(new BadgeStyle { Background = GradientPresets.All[250].Css }, lay, cfg.BadgeShowName);
+        search.DevFilter(2, "sunset");
+        Snap(search, $"style-search-{tag}.png");
+        var none = new BadgeStyleDialog(new BadgeStyle { Background = GradientPresets.All[250].Css }, lay, cfg.BadgeShowName);
+        none.DevFilter(0, "zzzz");
+        Snap(none, $"style-none-{tag}.png");
         Snap(new BadgeStyleDialog(BadgeStyleDefaults.For(lay.Code), lay, cfg.BadgeShowName), $"style-solid-{tag}.png");
         Snap(new BadgeStyleDialog(new BadgeStyle { Background = "linear-gradient(to left, #BDBBBE 0%, #9D9EA3 100%), radial-gradient(50% 100%, rgba(255,255,255,.3) 0%, rgba(0,0,0,.3) 100%)", TextColor = "#1B1B1B", BackgroundOpacity = 40 }, lay, cfg.BadgeShowName), $"style-layered-{tag}.png");
         var fixedCfg = cfg.Clone();

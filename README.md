@@ -16,7 +16,7 @@ Free to use at home and at work — see [License](#license).
 | Shortcuts | Single keys and combos (`CapsLock`, `` ` ``, `Ctrl+Space`, `F13`…) fire on press and can be swallowed. Modifier taps (tap `Right Shift`, `Left Ctrl`, `Right Alt`…) fire on release if nothing else was pressed or clicked. |
 | Actions | Cycle through chosen languages, or switch straight to one language. |
 | Badge position | At the text cursor, at the mouse pointer, centre / top / bottom of the screen with the active window, or a fixed spot you drag into place (remembered per screen as a fraction of it, so it survives resolution changes). Size 50 – 300 %. |
-| Badge style | Per keyboard language: label text, font, bold, text colour, solid or gradient background, background opacity (text stays opaque) and overall opacity, with a live preview on light and dark and a contrast check. Paste any gradient CSS from [webgradients.com](https://webgradients.com) or [coolors.co/gradients](https://coolors.co/gradients) — linear, radial and multi-layer — or pick one of 32 presets. The tray icon uses the same colours. |
+| Badge style | Per keyboard language: label text, font, bold, text colour, solid or gradient background, background opacity (text stays opaque) and overall opacity, with a live preview on light and dark and a contrast check. Paste any gradient CSS from [webgradients.com](https://webgradients.com) or [coolors.co/gradients](https://coolors.co/gradients) — linear, radial and multi-layer — or pick from all 464 gradients of both sites built in (180 WebGradients + 284 Coolors), filtered by site or searched by name or colour. The tray icon uses the same colours. |
 | Start with Windows | On by default; stored in the config (`StartWithWindows`) and kept in sync with `HKCU\…\Run`, re-pointed automatically if the exe moves. At sign-in it starts quietly in the tray. |
 | Themes | System / Light / Dark, follows Windows live in System mode. Colour pairs meet WCAG AA (body text ≥ 13:1, secondary ≥ 6.5:1, accent buttons ≥ 5.3:1). Dark title bar and scroll bars. |
 | Interface size | 80 – 200 % on top of Windows display scaling, per-monitor DPI aware. |
@@ -50,7 +50,7 @@ Settings live in `NoMess.config.json` next to the exe (or `%APPDATA%\NoMess Lang
 - Dev: `--render <folder> [--theme light|dark] [--lang th] [--scale 150]` saves screenshots of the windows and a badge sample sheet; `--dev-instance` runs a second copy for tests (own single-instance lock, never touches the Run registry entry); `--make-icon app.ico` regenerates the icon.
 
 ## Credits
-Gradient presets from [WebGradients](https://webgradients.com) by itmeo, MIT licence.
+Gradient presets from [WebGradients](https://webgradients.com) by itmeo (MIT licence) and [Coolors](https://coolors.co/gradients). `NoMess/GradientPresets.cs` is generated from both sites.
 
 ## License
 Free and **source-available** under [MIT + Commons Clause](LICENSE) — not an OSI "open source" license.

@@ -2,6 +2,7 @@
 
 Switch keyboard languages on Windows with keys you choose — instantly and reliably.
 A small tray app (`NoMessLanguageSwitcher.exe`, ~400 KB) that replaces the slow, flaky `` ` `` / Win+Space switching.
+Free to use at home and at work — see [License](#license).
 
 ## Why it's faster than Windows' own hotkeys
 - **Fires on key-down.** Windows' grave-accent toggle waits for key-up and silently cancels if you start typing too fast.
@@ -44,3 +45,17 @@ Settings live in `NoMess.config.json` next to the exe (or `%APPDATA%\NoMess Lang
 - `I18n.cs`, `Lang/*.json` — translations (embedded) + user `lang` folder
 - Build: `dotnet publish NoMess -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o dist`
 - Dev: `--render <folder> [--theme light|dark] [--lang th] [--scale 150]` saves screenshots of the windows; `--make-icon app.ico` regenerates the icon.
+
+## License
+Free and **source-available** under [MIT + Commons Clause](LICENSE) — not an OSI "open source" license.
+
+| ✅ Allowed, free of charge | ❌ Not allowed |
+|---|---|
+| Use it at home, at work, in a company or school | Selling the program, or a product whose value comes mainly from it |
+| Read, modify and build the code | Charging for installing, configuring, deploying or supporting it |
+| Share it, original or modified, keeping the `LICENSE` file | Removing the license notice |
+
+**ภาษาไทย:** ใช้ได้ฟรีทั้งที่บ้านและที่ทำงาน (รวมถึงในบริษัท) ดูโค้ด แก้ไข และแจกต่อได้โดยต้องแนบไฟล์ `LICENSE` ไปด้วย
+แต่**ห้ามนำไปขาย** และ**ห้ามเก็บค่าบริการติดตั้ง ตั้งค่า หรือดูแล**โปรแกรมนี้ ไม่ว่าจะคิดแยกหรือรวมอยู่ในบริการอื่น
+
+For a commercial license, open an issue on this repository.

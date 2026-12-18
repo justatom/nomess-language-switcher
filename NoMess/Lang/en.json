@@ -4,6 +4,7 @@
   "_rtl": "false",
 
   "app.tagline": "Switch keyboard languages with keys you choose.",
+
   "header.enabled": "On",
   "header.paused": "Paused",
 
@@ -21,6 +22,7 @@
 
   "action.toggle": "Cycle languages",
   "action.set": "Switch to {0}",
+
   "trigger.tap": "Tap",
 
   "cycle.title": "Languages to cycle",
@@ -39,13 +41,68 @@
 
   "appearance.title": "Appearance",
   "appearance.theme": "Theme",
+
   "theme.system": "System",
   "theme.light": "Light",
   "theme.dark": "Dark",
+
   "appearance.scale": "Interface size",
   "appearance.language": "Interface language",
+
   "language.system": "Match Windows",
   "language.add": "Add a translation…",
+
+  "badge.title": "Language badge",
+  "badge.show.desc": "Briefly show the new language when it changes.",
+  "badge.preview": "Preview",
+  "badge.position": "Position",
+  "badge.position.desc": "Screen positions use the screen with the active window.",
+
+  "pos.caret": "At the text cursor",
+  "pos.mouse": "At the mouse pointer",
+  "pos.center": "Center of the screen",
+  "pos.top": "Top of the screen",
+  "pos.bottom": "Bottom of the screen",
+  "pos.fixed": "Fixed position",
+
+  "badge.fixed.desc": "Drag the badge to where you want it to appear.",
+  "badge.fixed.set": "Set position…",
+  "badge.picker.hint": "Drag to move · Enter to save · Esc to cancel",
+  "badge.size": "Badge size",
+  "badge.showname": "Show language name",
+  "badge.showname.desc": "Show the language name next to the label, for example “TH ไทย”.",
+  "badge.styles": "Style for each language",
+  "badge.customize": "Customize",
+
+  "style.title": "Badge style — {0}",
+  "style.label": "Text",
+  "style.label.hint": "Leave empty to show “{0}”.",
+  "style.font": "Font",
+  "style.bold": "Bold",
+  "style.textcolor": "Text color",
+  "style.background": "Background",
+  "style.solid": "Solid",
+  "style.gradient": "Gradient",
+  "style.color": "Color",
+  "style.presets": "Presets",
+  "style.presets.credit": "Presets from WebGradients.com (MIT)",
+  "style.css": "Paste CSS",
+  "style.css.hint": "Copy a gradient's CSS from webgradients.com or coolors.co/gradients and paste it here.",
+  "style.apply": "Apply",
+  "style.css.bad": "No colors found in this text.",
+  "style.angle": "Angle",
+  "style.stops": "Colors",
+  "style.layered": "This gradient has several layers or a radial shape. Edit it by pasting new CSS.",
+  "style.bgopacity": "Background opacity",
+  "style.opacity": "Badge opacity",
+  "style.contrast": "Contrast {0}:1",
+  "style.contrast.good": "easy to read",
+  "style.contrast.ok": "readable at large sizes",
+  "style.contrast.bad": "hard to read",
+  "style.contrast.depends": "depends on what is behind the badge",
+  "style.reset": "Reset",
+
+  "color.more": "More colors…",
 
   "footer.folder": "Open settings folder",
 

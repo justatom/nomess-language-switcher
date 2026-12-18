@@ -80,7 +80,8 @@ internal static class Theme
 
     public const string GlyphAdd = "\uE710", GlyphEdit = "\uE70F", GlyphDelete = "\uE74D",
                         GlyphChevron = "\uE70D", GlyphMinus = "\uE738", GlyphFolder = "\uE838",
-                        GlyphOpen = "\uE8A7", GlyphKeyboard = "\uE765", GlyphWarn = "\uE7BA";
+                        GlyphOpen = "\uE8A7", GlyphKeyboard = "\uE765", GlyphWarn = "\uE7BA",
+                        GlyphPlay = "\uE768", GlyphMove = "\uE7C2";
 
     // ---------- window chrome ----------
 

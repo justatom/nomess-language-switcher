@@ -10,8 +10,11 @@ internal static class Program
         if (Arg("--make-icon") is { } icoPath) { I18n.Load(); Visual.WriteIco(icoPath); return; }
 
         bool render = Arg("--render") != null;
-        using var mutex = new Mutex(true, @"Local\NoMessLanguageSwitcher.SingleInstance", out bool first);
-        using var showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\NoMessLanguageSwitcher.ShowSettings");
+        // --dev-instance: a separate instance for automated tests, alongside the copy the user runs
+        App.DevInstance = args.Contains("--dev-instance");
+        string inst = App.DevInstance ? ".Dev" : "";
+        using var mutex = new Mutex(true, @"Local\NoMessLanguageSwitcher.SingleInstance" + inst, out bool first);
+        using var showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\NoMessLanguageSwitcher.ShowSettings" + inst);
         if (!first && !render)
         {
             showEvent.Set(); // ask the running copy to open its settings
@@ -58,11 +61,72 @@ internal static class Program
         public HotkeyEngine Engine { get; }
         public bool Enabled { get; set; } = true;
         public void ConfigChanged(bool visual) { }
+        public void PreviewBadge() { }
+    }
+
+    /// <summary>Dev aid: badge samples on light and dark backgrounds, plus CSS parser results.</summary>
+    static void RenderBadgeSheet(string dir)
+    {
+        var samples = new (string label, string? name, BadgeStyle st)[]
+        {
+            ("TH", "ไทย", BadgeStyleDefaults.For("TH")),
+            ("EN", "English", BadgeStyleDefaults.For("EN")),
+            ("ไทย", null, new BadgeStyle { Background = GradientPresets.All[0].Css }),
+            ("TH", "ไทย", new BadgeStyle { Background = "background-image: linear-gradient(120deg, #f6d365 0%, #fda085 100%);", TextColor = "#3A1F00" }),
+            ("EN", "English", new BadgeStyle { Background = "background: #00FF87;\nbackground: linear-gradient(90deg, rgba(0, 255, 135, 1) 0%, rgba(96, 239, 255, 1) 100%);", TextColor = "#06281E", Font = "Georgia" }),
+            ("日本語", "Japanese", new BadgeStyle { Background = "radial-gradient(circle 248px at center, #16d9e3 0%, #30c7ec 47%, #46aef7 100%)" }),
+            ("AR", "العربية", new BadgeStyle { Background = "linear-gradient(to left, #BDBBBE 0%, #9D9EA3 100%), radial-gradient(88% 271%, rgba(255, 255, 255, 0.25) 0%, rgba(254, 254, 254, 0.25) 1%, rgba(0, 0, 0, 0.25) 100%), radial-gradient(50% 100%, rgba(255, 255, 255, 0.30) 0%, rgba(0, 0, 0, 0.30) 100%)", TextColor = "#1B1B1B" }),
+            ("TH", "ไทย", new BadgeStyle { Background = "#0F6CBD", BackgroundOpacity = 0, TextColor = "#FFFFFF" }),
+            ("EN", "50% bg", new BadgeStyle { Background = "linear-gradient(-225deg, #FF057C 0%, #8D0B93 50%, #321575 100%)", BackgroundOpacity = 50 }),
+            ("KO", "60% all", new BadgeStyle { Background = "https://coolors.co/264653-2a9d8f-e9c46a", Opacity = 60 }),
+        };
+        int W = 900, rowH = 70;
+        using var sheet = new Bitmap(W, rowH * samples.Length, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+        using (var g = Graphics.FromImage(sheet))
+        {
+            g.Clear(Color.FromArgb(243, 243, 243));
+            using (var dark = new SolidBrush(Color.FromArgb(32, 32, 32))) g.FillRectangle(dark, W / 2, 0, W / 2, sheet.Height);
+            for (int i = 0; i < samples.Length; i++)
+            {
+                var (label, name, st) = samples[i];
+                using var b = BadgeRenderer.Render(st, label, name, 1.5f);
+                var ia = new System.Drawing.Imaging.ImageAttributes();
+                var cm = new System.Drawing.Imaging.ColorMatrix { Matrix33 = st.Opacity / 100f };
+                ia.SetColorMatrix(cm);
+                foreach (int x0 in new[] { 30, W / 2 + 30 })
+                    g.DrawImage(b, new Rectangle(x0, i * rowH + (rowH - b.Height) / 2, b.Width, b.Height), 0, 0, b.Width, b.Height, GraphicsUnit.Pixel, ia);
+                using var tf = new Font("Segoe UI", 11, GraphicsUnit.Pixel);
+                g.DrawString($"{BadgeRenderer.WorstContrast(st):0.0}:1", tf, Brushes.Gray, W / 2 - 60, i * rowH + 28);
+            }
+        }
+        sheet.Save(Path.Combine(dir, "badges.png"));
+
+        var lines = new List<string>();
+        foreach (var css in new[]
+        {
+            "linear-gradient(to right, #ff8177 0%, #ff867a 0%, #ff8c7f 21%, #f99185 52%, #cf556c 78%, #b12a5b 100%)",
+            "background-image: linear-gradient(-20deg, #b721ff 0%, #21d4fd 100%);",
+            "background: rgb(0,255,135);\nbackground: linear-gradient(90deg, rgba(0,255,135,1) 0%, rgba(96,239,255,1) 100%);",
+            "linear-gradient(to right, #434343 0%, black 100%)",
+            "-webkit-linear-gradient(left, #f00, #00f)",
+            "linear-gradient(red, yellow 30%, blue)",
+            "radial-gradient(at top center, rgba(255,255,255,0.40) 0%, rgba(0,0,0,0.40) 120%) #989898",
+            "hsl(210 80% 40%)", "#abc", "264653-2a9d8f-e9c46a-f4a261-e76f51", "rebeccapurple", "nonsense text",
+        })
+        {
+            var bg = CssBackground.Parse(css);
+            lines.Add(css.Replace("\n", " ") + "\n  => " + (bg == null ? "null" :
+                $"layers={bg.Layers.Count} base={(bg.Base is { } c ? CssBackground.Hex(c) : "-")} simple={bg.IsSimpleLinear} css={bg.ToCss()} " +
+                string.Join(" | ", bg.Layers.Select(l => (l.Radial ? $"radial c={l.Center} r={l.RadiusFraction}/{l.CirclePx}" : $"angle={l.Angle}") + ": " +
+                    string.Join(", ", l.Stops.Select(s => $"{CssBackground.Hex(s.Color)}@{s.Pos:0.##}"))))));
+        }
+        File.WriteAllLines(Path.Combine(dir, "parse.txt"), lines);
     }
 
     /// <summary>Dev aid: save screenshots of the windows to a folder.</summary>
     static void RenderForReview(string dir, AppConfig cfg)
     {
+        RenderBadgeSheet(dir);
         using var engine = new HotkeyEngine();
         engine.Enabled = false;
         string tag = $"{cfg.Theme}-{I18n.Current.Code}-{cfg.UiScale}".ToLowerInvariant();
@@ -104,6 +168,20 @@ internal static class Program
         Theme.Apply(cfg.Theme);
         Theme.UserScale = cfg.UiScale / 100f;
         I18n.Set(cfg.UiLanguage);
+
+        // badge windows
+        BadgeStyleDialog.NoHeightLimit = true;
+        var layouts = LayoutSwitcher.Installed();
+        var lay = layouts.FirstOrDefault(l => l.Code == "TH") ?? layouts[0];
+        Snap(new BadgeStyleDialog(new BadgeStyle { Background = GradientPresets.All[19].Css, Text = "ไทย" }, lay, cfg.BadgeShowName), $"style-gradient-{tag}.png");
+        Snap(new BadgeStyleDialog(BadgeStyleDefaults.For(lay.Code), lay, cfg.BadgeShowName), $"style-solid-{tag}.png");
+        Snap(new BadgeStyleDialog(new BadgeStyle { Background = "linear-gradient(to left, #BDBBBE 0%, #9D9EA3 100%), radial-gradient(50% 100%, rgba(255,255,255,.3) 0%, rgba(0,0,0,.3) 100%)", TextColor = "#1B1B1B", BackgroundOpacity = 40 }, lay, cfg.BadgeShowName), $"style-layered-{tag}.png");
+        var fixedCfg = cfg.Clone();
+        fixedCfg.BadgePosition = BadgePosition.Fixed;
+        fixedCfg.BadgeStyles[lay.Hex] = new BadgeStyle { Background = GradientPresets.All[19].Css };
+        var fixedForm = new SettingsForm(new PreviewHost(fixedCfg, engine));
+        fixedForm.MaximumSize = Size.Empty;
+        Snap(fixedForm, $"settings-fixed-{tag}.png");
 
         var tap = cfg.Bindings.FirstOrDefault(b => b.Kind == TriggerKind.Tap) ?? cfg.Bindings.FirstOrDefault()
                   ?? new Binding { Kind = TriggerKind.Combo, Key = 0x14 };

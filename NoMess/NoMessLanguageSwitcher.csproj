@@ -9,7 +9,7 @@
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <AssemblyName>NoMessLanguageSwitcher</AssemblyName>
     <RootNamespace>NoMess</RootNamespace>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <Product>NoMess Language Switcher</Product>
     <AssemblyTitle>NoMess Language Switcher</AssemblyTitle>
     <Description>Switch keyboard languages on Windows with keys you choose</Description>

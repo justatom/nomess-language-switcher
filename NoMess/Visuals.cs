@@ -116,117 +116,47 @@ internal static class TrayIconFactory
 {
     static readonly Dictionary<string, Icon> Cache = new();
 
-    public static Icon Get(string code, bool paused)
+    /// <summary>Tray icon in the language's badge colours (gradient included).</summary>
+    public static Icon Get(string code, bool paused, BadgeStyle style)
     {
-        string key = code + (paused ? "-p" : "");
+        string key = $"{code}|{paused}|{style.Background}|{style.TextColor}";
         if (Cache.TryGetValue(key, out var ic)) return ic;
 
         int size = Math.Max(16, SystemInformation.SmallIconSize.Width);
-        using var bmp = new Bitmap(size, size);
+        using var bmp = new Bitmap(size, size, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
         using (var g = Graphics.FromImage(bmp))
         {
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
-            var bg = paused ? Color.FromArgb(0x76, 0x76, 0x76) : Visual.LangColor(code);
-            using (var path = Visual.Rounded(new RectangleF(0, 0, size - 1, size - 1), size * 0.22f))
-            using (var b = new SolidBrush(bg))
+            var rect = new RectangleF(0, 0, size - 1, size - 1);
+            using var path = Visual.Rounded(rect, size * 0.22f);
+            Color fg;
+            if (paused)
+            {
+                using var b = new SolidBrush(Color.FromArgb(0x76, 0x76, 0x76));
                 g.FillPath(b, path);
+                fg = Color.White;
+            }
+            else
+            {
+                var bg = CssBackground.Parse(style.Background) ?? CssBackground.Solid(Visual.LangColor(code));
+                using var tex = new Bitmap(size, size, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+                using (var tg = Graphics.FromImage(tex)) bg.Paint(tg, new RectangleF(0, 0, size, size));
+                using var tb = new TextureBrush(tex);
+                g.FillPath(tb, path);
+                fg = Color.FromArgb(255, CssBackground.ColorOr(style.TextColor, Color.White));
+            }
 
             string text = code.Length > 2 ? code[..2] : code;
             using var font = new Font("Segoe UI", size * 0.46f, FontStyle.Bold, GraphicsUnit.Pixel);
             using var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
-            g.DrawString(text, font, Brushes.White, new RectangleF(0, 0.5f, size, size), sf);
+            using var fb = new SolidBrush(fg);
+            g.DrawString(text, font, fb, new RectangleF(0, 0.5f, size, size), sf);
         }
         IntPtr h = bmp.GetHicon();
         ic = (Icon)Icon.FromHandle(h).Clone();
         Native.DestroyIcon(h);
         Cache[key] = ic;
         return ic;
-    }
-}
-
-/// <summary>Small badge that flashes near the caret when the language changes. Never takes focus.</summary>
-internal sealed class OsdForm : Form
-{
-    readonly System.Windows.Forms.Timer _timer = new() { Interval = 15 };
-    string _code = "", _name = "";
-    long _shownAt;
-    const int HoldMs = 650, FadeMs = 250;
-
-    public OsdForm()
-    {
-        FormBorderStyle = FormBorderStyle.None;
-        ShowInTaskbar = false;
-        StartPosition = FormStartPosition.Manual;
-        DoubleBuffered = true;
-        Opacity = 0.96;
-        _timer.Tick += (_, _) => Animate();
-    }
-
-    protected override bool ShowWithoutActivation => true;
-
-    protected override CreateParams CreateParams
-    {
-        get
-        {
-            var cp = base.CreateParams;
-            cp.ExStyle |= 0x08000000 /*NOACTIVATE*/ | 0x00000080 /*TOOLWINDOW*/
-                        | 0x00000020 /*TRANSPARENT*/ | 0x00000008 /*TOPMOST*/;
-            return cp;
-        }
-    }
-
-    float K => Theme.UserScale * DeviceDpi / 96f;
-    Font CodeFont => Theme.Font(this, 14f, FontStyle.Bold, "Segoe UI");
-    Font NameFont => Theme.Font(this, 11f, FontStyle.Regular, "Segoe UI");
-
-    public void Flash(string code, string name, Point anchor)
-    {
-        _code = code;
-        _name = name;
-
-        var flags = TextFormatFlags.NoPadding | TextFormatFlags.SingleLine;
-        var s1 = TextRenderer.MeasureText(code, CodeFont, Size.Empty, flags);
-        var s2 = string.IsNullOrEmpty(name) ? Size.Empty : TextRenderer.MeasureText(name, NameFont, Size.Empty, flags);
-        int pad = (int)(12 * K), gap = (int)(8 * K);
-        int w = pad * 2 + s1.Width + (s2.Width > 0 ? gap + s2.Width : 0);
-        int h = Math.Max(s1.Height, s2.Height) + (int)(12 * K);
-
-        var wa = Screen.FromPoint(anchor).WorkingArea;
-        int x = Math.Clamp(anchor.X + 4, wa.Left, Math.Max(wa.Left, wa.Right - w));
-        int y = anchor.Y + 6;
-        if (y + h > wa.Bottom) y = anchor.Y - h - 30;
-        Bounds = new Rectangle(x, y, w, h);
-        BackColor = Visual.LangColor(code);
-        using (var path = Visual.Rounded(new RectangleF(0, 0, w, h), 8 * K))
-        {
-            Region?.Dispose();
-            Region = new Region(path);
-        }
-
-        Opacity = 0.96;
-        _shownAt = Environment.TickCount64;
-        if (!Visible) Show();
-        Invalidate();
-        _timer.Start();
-    }
-
-    void Animate()
-    {
-        long t = Environment.TickCount64 - _shownAt;
-        if (t < HoldMs) return;
-        if (t >= HoldMs + FadeMs) { _timer.Stop(); Hide(); return; }
-        Opacity = 0.96 * (1 - (t - HoldMs) / (double)FadeMs);
-    }
-
-    protected override void OnPaint(PaintEventArgs e)
-    {
-        var flags = TextFormatFlags.NoPadding | TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter;
-        int pad = (int)(12 * K), gap = (int)(8 * K);
-        var s1 = TextRenderer.MeasureText(_code, CodeFont, Size.Empty, flags);
-        TextRenderer.DrawText(e.Graphics, _code, CodeFont, new Rectangle(pad, 0, s1.Width + 2, Height), Color.White, BackColor, flags);
-        if (!string.IsNullOrEmpty(_name))
-            TextRenderer.DrawText(e.Graphics, _name, NameFont,
-                new Rectangle(pad + s1.Width + gap, 0, Width - pad - s1.Width - gap, Height), Color.White, BackColor, flags);
     }
 }

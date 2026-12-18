@@ -42,10 +42,33 @@ public sealed class Binding
 
 public enum ThemeMode { System, Light, Dark }
 
+/// <summary>Where the language badge appears.</summary>
+public enum BadgePosition { Caret, Mouse, Center, Top, Bottom, Fixed }
+
+/// <summary>Look of the badge for one keyboard language. Null/empty values mean "default".</summary>
+public sealed class BadgeStyle
+{
+    /// <summary>Label text; empty = the language code (EN, TH…).</summary>
+    public string? Text { get; set; }
+    public string Font { get; set; } = "Segoe UI";
+    public bool Bold { get; set; } = true;
+    public string TextColor { get; set; } = "#FFFFFF";
+    /// <summary>CSS background: a colour (#0F6CBD, rgb(…)) or a linear/radial-gradient(…), as copied from webgradients.com or coolors.co.</summary>
+    public string Background { get; set; } = "#0F6CBD";
+    /// <summary>Background alpha in percent; text stays opaque.</summary>
+    public int BackgroundOpacity { get; set; } = 100;
+    /// <summary>Whole-badge alpha in percent.</summary>
+    public int Opacity { get; set; } = 100;
+
+    public BadgeStyle Clone() => (BadgeStyle)MemberwiseClone();
+}
+
 internal static class App
 {
     public const string Name = "NoMess Language Switcher";
     public const string FileBase = "NoMess";
+    /// <summary>Test instance (--dev-instance): never touches the user's Run registry entry.</summary>
+    public static bool DevInstance { get; set; }
     public static string Version =>
         typeof(App).Assembly.GetName().Version is { } v ? $"{v.Major}.{v.Minor}.{v.Build}" : "";
 }
@@ -64,6 +87,22 @@ public sealed class AppConfig
     public int UiScale { get; set; } = 100;
     /// <summary>Interface language code (file name in Lang\), or "system".</summary>
     public string UiLanguage { get; set; } = "en";
+
+    public BadgePosition BadgePosition { get; set; } = BadgePosition.Caret;
+    /// <summary>Fixed position: badge centre as a fraction (0–1) of the screen's working area.</summary>
+    public double BadgeX { get; set; } = 0.5;
+    public double BadgeY { get; set; } = 0.12;
+    /// <summary>Fixed position: device name of the screen (e.g. \\.\DISPLAY1); falls back to the primary screen.</summary>
+    public string? BadgeScreen { get; set; }
+    /// <summary>Badge size in percent.</summary>
+    public int BadgeSize { get; set; } = 100;
+    public bool BadgeShowName { get; set; } = true;
+    /// <summary>Per keyboard layout (hex HKL, e.g. "041E041E"). Missing = default look for that language.</summary>
+    public Dictionary<string, BadgeStyle> BadgeStyles { get; set; } = new();
+
+    /// <summary>The style used for a layout: the saved one, or the default colour for its language.</summary>
+    public BadgeStyle StyleFor(string hex, string code) =>
+        BadgeStyles.TryGetValue(hex, out var s) ? s : BadgeStyleDefaults.For(code);
 
     static readonly JsonSerializerOptions Json = new()
     {
@@ -116,6 +155,9 @@ public sealed class AppConfig
     public void Save()
     {
         UiScale = Math.Clamp(UiScale, 70, 250);
+        BadgeSize = Math.Clamp(BadgeSize, 50, 300);
+        BadgeX = Math.Clamp(BadgeX, 0, 1);
+        BadgeY = Math.Clamp(BadgeY, 0, 1);
         try { File.WriteAllText(FilePath, JsonSerializer.Serialize(this, Json)); } catch { }
     }
 

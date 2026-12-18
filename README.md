@@ -15,7 +15,8 @@ Free to use at home and at work — see [License](#license).
 |---|---|
 | Shortcuts | Single keys and combos (`CapsLock`, `` ` ``, `Ctrl+Space`, `F13`…) fire on press and can be swallowed. Modifier taps (tap `Right Shift`, `Left Ctrl`, `Right Alt`…) fire on release if nothing else was pressed or clicked. |
 | Actions | Cycle through chosen languages, or switch straight to one language. |
-| Badge | A short language badge next to the text cursor, and a tray icon coloured per language. |
+| Badge position | At the text cursor, at the mouse pointer, centre / top / bottom of the screen with the active window, or a fixed spot you drag into place (remembered per screen as a fraction of it, so it survives resolution changes). Size 50 – 300 %. |
+| Badge style | Per keyboard language: label text, font, bold, text colour, solid or gradient background, background opacity (text stays opaque) and overall opacity, with a live preview on light and dark and a contrast check. Paste any gradient CSS from [webgradients.com](https://webgradients.com) or [coolors.co/gradients](https://coolors.co/gradients) — linear, radial and multi-layer — or pick one of 32 presets. The tray icon uses the same colours. |
 | Start with Windows | On by default; stored in the config (`StartWithWindows`) and kept in sync with `HKCU\…\Run`, re-pointed automatically if the exe moves. At sign-in it starts quietly in the tray. |
 | Themes | System / Light / Dark, follows Windows live in System mode. Colour pairs meet WCAG AA (body text ≥ 13:1, secondary ≥ 6.5:1, accent buttons ≥ 5.3:1). Dark title bar and scroll bars. |
 | Interface size | 80 – 200 % on top of Windows display scaling, per-monitor DPI aware. |
@@ -38,13 +39,18 @@ Settings live in `NoMess.config.json` next to the exe (or `%APPDATA%\NoMess Lang
 ## Code (`NoMess/`)
 - `HotkeyEngine.cs` — low-level keyboard/mouse hook, tap/combo detection, shortcut recording
 - `LayoutSwitcher.cs` — finds the window that receives typing, reads and switches its layout
-- `TrayContext.cs` — tray icon and menu, badge, theme/language changes, start-with-Windows sync
+- `TrayContext.cs` — tray icon and menu, theme/language changes, start-with-Windows sync
+- `Badge.cs` — badge renderer (per-pixel alpha), positions, the on-screen badge, drag-to-place picker
+- `CssBackground.cs` — CSS colour/gradient parser and painter; `BadgeStyleDialog.cs`, `BadgeControls.cs` — the style editor
 - `SettingsForm.cs`, `BindingDialog.cs` — the windows (explicit layout, mirrored for RTL)
 - `Controls.cs` — owner-drawn toggle, segmented control, stepper, dropdown, key caps, cards
 - `Theme.cs` — palettes, scaling, fonts, dark title bar/scroll bars, themed menus
 - `I18n.cs`, `Lang/*.json` — translations (embedded) + user `lang` folder
 - Build: `dotnet publish NoMess -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o dist`
-- Dev: `--render <folder> [--theme light|dark] [--lang th] [--scale 150]` saves screenshots of the windows; `--make-icon app.ico` regenerates the icon.
+- Dev: `--render <folder> [--theme light|dark] [--lang th] [--scale 150]` saves screenshots of the windows and a badge sample sheet; `--dev-instance` runs a second copy for tests (own single-instance lock, never touches the Run registry entry); `--make-icon app.ico` regenerates the icon.
+
+## Credits
+Gradient presets from [WebGradients](https://webgradients.com) by itmeo, MIT licence.
 
 ## License
 Free and **source-available** under [MIT + Commons Clause](LICENSE) — not an OSI "open source" license.

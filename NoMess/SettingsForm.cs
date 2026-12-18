@@ -10,6 +10,8 @@ internal interface IAppHost
     bool Enabled { get; set; }
     /// <summary>Save and apply; visual = theme, size or language changed.</summary>
     void ConfigChanged(bool visual);
+    /// <summary>Show the badge for the current keyboard language.</summary>
+    void PreviewBadge();
 }
 
 /// <summary>
@@ -169,7 +171,7 @@ internal sealed class SettingsForm : ThemedForm
         var content = new Panel { BackColor = Theme.P.Bg, Location = Point.Empty };
         var place = new Placer(content, pageW, Rtl);
         int y = 0;
-        foreach (var card in new[] { BuildShortcuts(), BuildCycle(), BuildGeneral(), BuildAppearance() })
+        foreach (var card in new[] { BuildShortcuts(), BuildCycle(), BuildBadge(), BuildGeneral(), BuildAppearance() })
         {
             place.Put(card, Pad, y, CardW, card.Height);
             y += card.Height + S(12);
@@ -405,15 +407,108 @@ internal sealed class SettingsForm : ThemedForm
         return cb.Done();
     }
 
+    // ---------- Badge ----------
+
+    Card BuildBadge()
+    {
+        var preview = new FlatButton(I18n.T("badge.preview"), ButtonKind.Normal, Theme.GlyphPlay);
+        preview.Click += (_, _) => _host.PreviewBadge();
+        var cb = new CardBuilder(this, I18n.T("badge.title"), preview);
+
+        var osd = new ToggleSwitch { Checked = Cfg.ShowOsd };
+        osd.CheckedChanged += (_, _) => { Cfg.ShowOsd = osd.Checked; _host.ConfigChanged(false); };
+        cb.Row(I18n.T("general.osd"), I18n.T("badge.show.desc"), osd, false);
+
+        var pos = new DropButton { MinTextWidth = S(170) };
+        foreach (var key in new[] { "pos.caret", "pos.mouse", "pos.center", "pos.top", "pos.bottom", "pos.fixed" }) pos.Items.Add(I18n.T(key));
+        pos.Selected = (int)Cfg.BadgePosition;
+        pos.SelectedChanged += (_, _) =>
+        {
+            var chosen = (BadgePosition)pos.Selected;
+            if (chosen == BadgePosition.Fixed) { if (!PickFixedPosition()) { pos.Selected = (int)Cfg.BadgePosition; return; } }
+            else Cfg.BadgePosition = chosen;
+            _host.ConfigChanged(false);
+            BeginInvoke(Rebuild);
+        };
+        bool screenPos = Cfg.BadgePosition is BadgePosition.Center or BadgePosition.Top or BadgePosition.Bottom;
+        cb.Row(I18n.T("badge.position"), screenPos ? I18n.T("badge.position.desc") : null, pos, true);
+
+        if (Cfg.BadgePosition == BadgePosition.Fixed)
+        {
+            var set = new FlatButton(I18n.T("badge.fixed.set"), ButtonKind.Normal, Theme.GlyphMove);
+            set.Click += (_, _) => { if (PickFixedPosition()) _host.ConfigChanged(false); };
+            cb.Row(I18n.T("pos.fixed"), I18n.T("badge.fixed.desc"), set, true);
+        }
+
+        var size = new Stepper { Min = 50, Max = 300, Step = 10, Format = v => $"{v}%" };
+        size.Value = Cfg.BadgeSize;
+        size.ValueChanged += (_, _) => { Cfg.BadgeSize = size.Value; _host.ConfigChanged(false); };
+        cb.Row(I18n.T("badge.size"), null, size, true);
+
+        var showName = new ToggleSwitch { Checked = Cfg.BadgeShowName };
+        showName.CheckedChanged += (_, _) => { Cfg.BadgeShowName = showName.Checked; _host.ConfigChanged(false); BeginInvoke(Rebuild); };
+        cb.Row(I18n.T("badge.showname"), I18n.T("badge.showname.desc"), showName, true);
+
+        // one row per keyboard language: its badge + Customize
+        cb.Separator();
+        cb.Y += S(12);
+        cb.Text(I18n.T("badge.styles"), 10.5f, Theme.P.Text, S(4));
+        float k = DeviceDpi / 96f * 0.9f;
+        foreach (var l in _layouts)
+        {
+            var layout = l;
+            var st = Cfg.StyleFor(l.Hex, l.Code);
+            var chip = new BadgePreview { BackColor = Theme.P.Card, RightToLeft = Rtl ? RightToLeft.Yes : RightToLeft.No };
+            string langName = l.Name.Split(" — ")[0];
+            chip.SetBadge(BadgeRenderer.Render(st, string.IsNullOrWhiteSpace(st.Text) ? l.Code : st.Text!, Cfg.BadgeShowName ? langName : null, k),
+                (int)(Math.Clamp(st.Opacity, 10, 100) * 2.55));
+            var custom = new FlatButton(I18n.T("badge.customize"), ButtonKind.Normal, Theme.GlyphEdit);
+            custom.Click += (_, _) => EditBadgeStyle(layout);
+
+            var csz = chip.BadgeSize;
+            var bsz = Placer.Pref(custom);
+            int chipW = Math.Min(csz.Width, S(220));
+            int textX = CardPad + chipW + S(14);
+            var name = Lbl(l.Name, 10f, Theme.P.TextDim, Math.Max(S(80), CardW - CardPad - bsz.Width - S(12) - textX));
+            var nsz = Placer.Pref(name);
+            int rowH = Math.Max(Math.Max(csz.Height, nsz.Height), bsz.Height);
+            int y = cb.Y + S(6);
+            cb.Place.Put(chip, CardPad, y, chipW, rowH);
+            cb.Place.Put(name, textX, y + (rowH - nsz.Height) / 2, nsz.Width, nsz.Height);
+            cb.Place.Put(custom, CardW - CardPad - bsz.Width, y + (rowH - bsz.Height) / 2, bsz.Width, bsz.Height);
+            cb.Y = y + rowH + S(6);
+        }
+        return cb.Done();
+    }
+
+    /// <summary>Let the user drag the badge to a spot; true if they saved one.</summary>
+    bool PickFixedPosition()
+    {
+        var hkl = LayoutSwitcher.Current();
+        string hex = LayoutSwitcher.ToHex(hkl);
+        var info = _layouts.FirstOrDefault(x => x.Hex == hex) ?? _layouts.FirstOrDefault();
+        if (info == null) return false;
+        using var picker = new BadgePickerForm(Cfg, info.Hex, info.Code, info.Name.Split(" — ")[0]);
+        if (picker.ShowDialog(this) != DialogResult.OK) return false;
+        picker.ApplyTo(Cfg);
+        return true;
+    }
+
+    void EditBadgeStyle(LayoutInfo l)
+    {
+        using var dlg = new BadgeStyleDialog(Cfg.StyleFor(l.Hex, l.Code), l, Cfg.BadgeShowName);
+        if (dlg.ShowDialog(this) != DialogResult.OK) return;
+        Cfg.BadgeStyles[l.Hex] = dlg.Result;
+        _host.ConfigChanged(false);
+        Rebuild();
+    }
+
     // ---------- General ----------
 
     Card BuildGeneral()
     {
         var startup = new ToggleSwitch { Checked = Cfg.StartWithWindows };
         startup.CheckedChanged += (_, _) => { Cfg.StartWithWindows = startup.Checked; _host.ConfigChanged(false); };
-
-        var osd = new ToggleSwitch { Checked = Cfg.ShowOsd };
-        osd.CheckedChanged += (_, _) => { Cfg.ShowOsd = osd.Checked; _host.ConfigChanged(false); };
 
         var tap = new Stepper { Min = 150, Max = 2000, Step = 50, Format = v => $"{v} ms" };
         tap.Value = Cfg.TapTimeoutMs;
@@ -424,7 +519,6 @@ internal sealed class SettingsForm : ThemedForm
 
         var cb = new CardBuilder(this, I18n.T("general.title"), null);
         cb.Row(I18n.T("general.startup"), I18n.T("general.startup.desc"), startup, false);
-        cb.Row(I18n.T("general.osd"), I18n.T("general.osd.desc"), osd, true);
         cb.Row(I18n.T("general.tap"), I18n.T("general.tap.desc"), tap, true);
         cb.Row(I18n.T("general.winkeys"), I18n.T("general.winkeys.desc"), win, true);
         return cb.Done();

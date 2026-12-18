@@ -100,6 +100,8 @@ internal sealed class TrayContext : ApplicationContext, IAppHost
         _cfg.Save();
         _engine.Apply(_cfg);
         Startup.Sync(_cfg.StartWithWindows);
+        _shownHkl = (IntPtr)(-1); // badge colours may have changed: redraw the tray icon
+        RefreshIcon();
         if (visual) ApplyVisual();
     }
 
@@ -135,13 +137,20 @@ internal sealed class TrayContext : ApplicationContext, IAppHost
         Log.Write($"switch -> {LayoutSwitcher.ToHex(hkl)} (current {LayoutSwitcher.ToHex(LayoutSwitcher.Current())}) thread={Environment.CurrentManagedThreadId}");
         LayoutSwitcher.Activate(hkl);
         UpdateIcon(hkl);
-        if (_cfg.ShowOsd)
-        {
-            var info = LayoutSwitcher.Installed().FirstOrDefault(l => l.Hex == LayoutSwitcher.ToHex(hkl));
-            string name = info?.Name.Split(" — ")[0] ?? "";
-            _osd.Flash(LayoutSwitcher.ShortCode(hkl), name, LayoutSwitcher.CaretPosition() ?? Cursor.Position);
-        }
+        if (_cfg.ShowOsd) FlashBadge(hkl);
     }
+
+    void FlashBadge(IntPtr hkl)
+    {
+        string hex = LayoutSwitcher.ToHex(hkl);
+        var info = LayoutSwitcher.Installed().FirstOrDefault(l => l.Hex == hex);
+        string name = info?.Name.Split(" — ")[0] ?? "";
+        try { _osd.Flash(_cfg, hex, LayoutSwitcher.ShortCode(hkl), name); }
+        catch (Exception ex) { Log.Write("badge failed: " + ex); }
+    }
+
+    /// <summary>Show the badge for the current language (Preview button).</summary>
+    public void PreviewBadge() => FlashBadge(LayoutSwitcher.Current());
 
     void RefreshIcon() => UpdateIcon(LayoutSwitcher.Current());
 
@@ -150,7 +159,7 @@ internal sealed class TrayContext : ApplicationContext, IAppHost
         if (hkl == _shownHkl) return;
         _shownHkl = hkl;
         string code = LayoutSwitcher.ShortCode(hkl);
-        _tray.Icon = TrayIconFactory.Get(code, !_engine.Enabled);
+        _tray.Icon = TrayIconFactory.Get(code, !_engine.Enabled, _cfg.StyleFor(LayoutSwitcher.ToHex(hkl), code));
         string text = $"{App.Name} — " + (_engine.Enabled ? code : I18n.T("tray.paused"));
         _tray.Text = text.Length > 127 ? text[..127] : text;
     }
@@ -187,6 +196,7 @@ internal static class Startup
     /// <summary>Make the Run entry match the setting (and point at this exe, in case it moved).</summary>
     public static void Sync(bool enabled)
     {
+        if (App.DevInstance) return;
         try
         {
             using var k = Registry.CurrentUser.CreateSubKey(RunKey);

@@ -1,0 +1,68 @@
+{
+  "_name": "Nederlands",
+  "_font": "Segoe UI",
+  "_rtl": "false",
+
+  "app.tagline": "Wissel van toetsenbordtaal met toetsen die je zelf kiest.",
+  "header.enabled": "Aan",
+  "header.paused": "Onderbroken",
+
+  "tray.settings": "Instellingen…",
+  "tray.pause": "Onderbreken",
+  "tray.exit": "Afsluiten",
+  "tray.paused": "Onderbroken",
+
+  "shortcuts.title": "Sneltoetsen",
+  "shortcuts.add": "Sneltoets toevoegen",
+  "shortcuts.empty": "Nog geen sneltoetsen. Voeg er een toe om op jouw manier van taal te wisselen.",
+  "shortcuts.edit": "Bewerken",
+  "shortcuts.delete": "Verwijderen",
+  "shortcuts.passthrough": "Toets gaat nog steeds naar apps",
+
+  "action.toggle": "Talen doorlopen",
+  "action.set": "Overschakelen naar {0}",
+  "trigger.tap": "Tik",
+
+  "cycle.title": "Talen om te doorlopen",
+  "cycle.desc": "“Talen doorlopen” wisselt om de beurt tussen de talen die je hier inschakelt.",
+
+  "general.title": "Algemeen",
+  "general.startup": "Starten met Windows",
+  "general.startup.desc": "Automatisch uitvoeren in het systeemvak wanneer je je aanmeldt.",
+  "general.osd": "Taalbadge weergeven",
+  "general.osd.desc": "De nieuwe taal kort naast de tekstcursor weergeven.",
+  "general.tap": "Tijdslimiet voor tikken",
+  "general.tap.desc": "Een Shift-, Ctrl-, Alt- of Win-toets telt alleen als tik als je deze binnen deze tijd loslaat.",
+  "general.winkeys": "Ingebouwde sneltoetsen van Windows",
+  "general.winkeys.desc": "Als je Ctrl+Shift of Alt+Shift hier gebruikt, schakel ze dan uit in Windows.",
+  "general.winkeys.open": "Openen",
+
+  "appearance.title": "Weergave",
+  "appearance.theme": "Thema",
+  "theme.system": "Systeem",
+  "theme.light": "Licht",
+  "theme.dark": "Donker",
+  "appearance.scale": "Grootte van interface",
+  "appearance.language": "Taal van interface",
+  "language.system": "Zelfde als Windows",
+  "language.add": "Vertaling toevoegen…",
+
+  "footer.folder": "Map met instellingen openen",
+
+  "dialog.add": "Sneltoets toevoegen",
+  "dialog.edit": "Sneltoets bewerken",
+  "dialog.key": "Sneltoets",
+  "dialog.press": "Druk op een toets of toetscombinatie…",
+  "dialog.hint": "Druk op één toets of meerdere tegelijk en laat los. Bijvoorbeeld CapsLock, Ctrl+Space, ` of één tik op Right Shift. Esc annuleert.",
+  "dialog.record": "Opnieuw opnemen",
+  "dialog.action": "Bij indrukken",
+  "dialog.suppress": "Toets onderscheppen",
+  "dialog.suppress.desc": "Andere apps ontvangen de toets niet. Aanbevolen.",
+  "dialog.save": "Opslaan",
+  "dialog.cancel": "Annuleren",
+  "dialog.nokey": "Neem eerst een sneltoets op.",
+
+  "warn.winconflict": "Windows gebruikt deze combinatie ook. Schakel de Windows-sneltoets uit, anders wisselt de taal twee keer.",
+  "warn.grave": "De toets ` wisselt dan van taal in plaats van ` te typen. Schakel “Toets onderscheppen” uit of kies een andere toets als je vaak ` typt.",
+  "warn.winspace": "Win+Space wordt door deze app afgehandeld in plaats van door het taalmenu van Windows."
+}

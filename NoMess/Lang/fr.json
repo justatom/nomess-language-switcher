@@ -1,0 +1,68 @@
+{
+  "_name": "Français",
+  "_font": "Segoe UI",
+  "_rtl": "false",
+
+  "app.tagline": "Changez de langue de clavier avec les touches de votre choix.",
+  "header.enabled": "Activé",
+  "header.paused": "En pause",
+
+  "tray.settings": "Paramètres…",
+  "tray.pause": "Suspendre",
+  "tray.exit": "Quitter",
+  "tray.paused": "En pause",
+
+  "shortcuts.title": "Raccourcis",
+  "shortcuts.add": "Ajouter un raccourci",
+  "shortcuts.empty": "Aucun raccourci pour l’instant. Ajoutez-en un pour changer de langue à votre façon.",
+  "shortcuts.edit": "Modifier",
+  "shortcuts.delete": "Supprimer",
+  "shortcuts.passthrough": "La touche parvient quand même aux applications",
+
+  "action.toggle": "Parcourir les langues",
+  "action.set": "Basculer vers {0}",
+  "trigger.tap": "Appuyer",
+
+  "cycle.title": "Langues à parcourir",
+  "cycle.desc": "« Parcourir les langues » passe d’une langue à l’autre parmi celles activées ici.",
+
+  "general.title": "Général",
+  "general.startup": "Démarrer avec Windows",
+  "general.startup.desc": "S’exécuter automatiquement dans la zone de notification lorsque vous vous connectez.",
+  "general.osd": "Afficher le badge de langue",
+  "general.osd.desc": "Affiche brièvement la nouvelle langue à côté du curseur de texte.",
+  "general.tap": "Délai d’appui",
+  "general.tap.desc": "Une touche Shift, Ctrl, Alt ou Win ne compte comme un appui que si elle est relâchée dans ce délai.",
+  "general.winkeys": "Raccourcis intégrés de Windows",
+  "general.winkeys.desc": "Si vous réutilisez Ctrl+Shift ou Alt+Shift ici, désactivez-les dans Windows.",
+  "general.winkeys.open": "Ouvrir",
+
+  "appearance.title": "Apparence",
+  "appearance.theme": "Thème",
+  "theme.system": "Système",
+  "theme.light": "Clair",
+  "theme.dark": "Sombre",
+  "appearance.scale": "Taille de l’interface",
+  "appearance.language": "Langue de l’interface",
+  "language.system": "Comme Windows",
+  "language.add": "Ajouter une traduction…",
+
+  "footer.folder": "Ouvrir le dossier des paramètres",
+
+  "dialog.add": "Ajouter un raccourci",
+  "dialog.edit": "Modifier le raccourci",
+  "dialog.key": "Raccourci",
+  "dialog.press": "Appuyez sur une touche ou une combinaison de touches…",
+  "dialog.hint": "Appuyez sur une ou plusieurs touches à la fois, puis relâchez. Par exemple CapsLock, Ctrl+Space, ` ou un seul appui sur Right Shift. Esc pour annuler.",
+  "dialog.record": "Réenregistrer",
+  "dialog.action": "Lors de l’appui",
+  "dialog.suppress": "Intercepter la touche",
+  "dialog.suppress.desc": "Les autres applications ne la recevront pas. Recommandé.",
+  "dialog.save": "Enregistrer",
+  "dialog.cancel": "Annuler",
+  "dialog.nokey": "Enregistrez d’abord un raccourci.",
+
+  "warn.winconflict": "Windows utilise aussi cette combinaison. Désactivez le raccourci Windows, sinon la langue changera deux fois.",
+  "warn.grave": "La touche ` changera de langue au lieu de taper `. Désactivez « Intercepter la touche » ou choisissez une autre touche si vous tapez souvent `.",
+  "warn.winspace": "Win+Space sera géré par cette application au lieu du menu des langues de Windows."
+}

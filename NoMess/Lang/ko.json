@@ -1,0 +1,68 @@
+{
+  "_name": "한국어",
+  "_font": "Malgun Gothic",
+  "_rtl": "false",
+
+  "app.tagline": "원하는 키로 키보드 언어를 전환하세요.",
+  "header.enabled": "켬",
+  "header.paused": "일시 중지됨",
+
+  "tray.settings": "설정…",
+  "tray.pause": "일시 중지",
+  "tray.exit": "끝내기",
+  "tray.paused": "일시 중지됨",
+
+  "shortcuts.title": "바로 가기 키",
+  "shortcuts.add": "바로 가기 키 추가",
+  "shortcuts.empty": "아직 바로 가기 키가 없습니다. 추가하여 원하는 방식으로 언어를 전환하세요.",
+  "shortcuts.edit": "편집",
+  "shortcuts.delete": "삭제",
+  "shortcuts.passthrough": "키가 앱에도 전달됨",
+
+  "action.toggle": "언어 순환 전환",
+  "action.set": "{0}(으)로 전환",
+  "trigger.tap": "탭",
+
+  "cycle.title": "순환할 언어",
+  "cycle.desc": "‘언어 순환 전환’은 여기에서 켠 언어를 차례로 전환합니다.",
+
+  "general.title": "일반",
+  "general.startup": "Windows와 함께 시작",
+  "general.startup.desc": "로그인하면 알림 영역에서 자동으로 실행합니다.",
+  "general.osd": "언어 배지 표시",
+  "general.osd.desc": "텍스트 커서 옆에 새 언어를 잠시 표시합니다.",
+  "general.tap": "탭 시간 제한",
+  "general.tap.desc": "Shift, Ctrl, Alt 또는 Win 키는 이 시간 안에 뗄 때만 탭으로 인식됩니다.",
+  "general.winkeys": "Windows 기본 바로 가기 키",
+  "general.winkeys.desc": "여기에서 Ctrl+Shift 또는 Alt+Shift를 사용하면 Windows에서 해당 키를 끄세요.",
+  "general.winkeys.open": "열기",
+
+  "appearance.title": "모양",
+  "appearance.theme": "테마",
+  "theme.system": "시스템",
+  "theme.light": "밝게",
+  "theme.dark": "어둡게",
+  "appearance.scale": "인터페이스 크기",
+  "appearance.language": "인터페이스 언어",
+  "language.system": "Windows와 동일",
+  "language.add": "번역 추가…",
+
+  "footer.folder": "설정 폴더 열기",
+
+  "dialog.add": "바로 가기 키 추가",
+  "dialog.edit": "바로 가기 키 편집",
+  "dialog.key": "바로 가기 키",
+  "dialog.press": "키 또는 키 조합을 누르세요…",
+  "dialog.hint": "키 하나 또는 여러 키를 함께 누른 후 떼세요. 예: CapsLock, Ctrl+Space, ` 또는 Right Shift 한 번 탭. Esc를 누르면 취소됩니다.",
+  "dialog.record": "다시 기록",
+  "dialog.action": "누를 때",
+  "dialog.suppress": "키 가로채기",
+  "dialog.suppress.desc": "다른 앱에 키가 전달되지 않습니다. 권장.",
+  "dialog.save": "저장",
+  "dialog.cancel": "취소",
+  "dialog.nokey": "먼저 바로 가기 키를 기록하세요.",
+
+  "warn.winconflict": "Windows에서도 이 조합을 사용합니다. Windows 바로 가기 키를 끄지 않으면 언어가 두 번 전환됩니다.",
+  "warn.grave": "` 키를 누르면 `가 입력되지 않고 언어가 전환됩니다. `를 자주 입력한다면 ‘키 가로채기’를 끄거나 다른 키를 선택하세요.",
+  "warn.winspace": "Win+Space는 Windows 언어 메뉴 대신 이 앱에서 처리됩니다."
+}

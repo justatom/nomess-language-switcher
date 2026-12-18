@@ -1,0 +1,68 @@
+{
+  "_name": "עברית",
+  "_font": "Segoe UI",
+  "_rtl": "true",
+
+  "app.tagline": "החלפת שפות מקלדת באמצעות מקשים שתבחרו.",
+  "header.enabled": "פועל",
+  "header.paused": "מושהה",
+
+  "tray.settings": "הגדרות…",
+  "tray.pause": "השהה",
+  "tray.exit": "יציאה",
+  "tray.paused": "מושהה",
+
+  "shortcuts.title": "קיצורי דרך",
+  "shortcuts.add": "הוספת קיצור דרך",
+  "shortcuts.empty": "עדיין אין קיצורי דרך. הוסיפו אחד כדי להחליף שפות בדרך שלכם.",
+  "shortcuts.edit": "עריכה",
+  "shortcuts.delete": "מחיקה",
+  "shortcuts.passthrough": "המקש עדיין מגיע לאפליקציות",
+
+  "action.toggle": "מעבר מחזורי בין שפות",
+  "action.set": "מעבר אל {0}",
+  "trigger.tap": "הקשה",
+
+  "cycle.title": "שפות למעבר מחזורי",
+  "cycle.desc": "\"מעבר מחזורי בין שפות\" עובר בין השפות שהופעלו כאן.",
+
+  "general.title": "כללי",
+  "general.startup": "הפעלה עם Windows",
+  "general.startup.desc": "הפעלה אוטומטית באזור ההודעות בעת הכניסה.",
+  "general.osd": "הצגת תג שפה",
+  "general.osd.desc": "הצגה קצרה של השפה החדשה ליד סמן הטקסט.",
+  "general.tap": "מגבלת זמן להקשה",
+  "general.tap.desc": "מקש Shift, Ctrl, Alt או Win נחשב להקשה רק אם הוא משוחרר בתוך פרק זמן זה.",
+  "general.winkeys": "מקשי הקיצור המובנים של Windows",
+  "general.winkeys.desc": "אם אתם משתמשים כאן ב-Ctrl+Shift או ב-Alt+Shift, כבו אותם ב-Windows.",
+  "general.winkeys.open": "פתיחה",
+
+  "appearance.title": "מראה",
+  "appearance.theme": "ערכת נושא",
+  "theme.system": "מערכת",
+  "theme.light": "בהיר",
+  "theme.dark": "כהה",
+  "appearance.scale": "גודל הממשק",
+  "appearance.language": "שפת הממשק",
+  "language.system": "בהתאם ל-Windows",
+  "language.add": "הוספת תרגום…",
+
+  "footer.folder": "פתיחת תיקיית ההגדרות",
+
+  "dialog.add": "הוספת קיצור דרך",
+  "dialog.edit": "עריכת קיצור דרך",
+  "dialog.key": "קיצור דרך",
+  "dialog.press": "הקישו על מקש או צירוף מקשים…",
+  "dialog.hint": "הקישו על מקש אחד או על כמה מקשים יחד, ואז שחררו. לדוגמה CapsLock, Ctrl+Space, ` או הקשה אחת על Right Shift. Esc מבטל.",
+  "dialog.record": "הקלטה מחדש",
+  "dialog.action": "בעת לחיצה",
+  "dialog.suppress": "חסימת המקש",
+  "dialog.suppress.desc": "אפליקציות אחרות לא יקבלו אותו. מומלץ.",
+  "dialog.save": "שמירה",
+  "dialog.cancel": "ביטול",
+  "dialog.nokey": "יש להקליט קיצור דרך תחילה.",
+
+  "warn.winconflict": "גם Windows משתמש בצירוף הזה. כבו את מקש הקיצור של Windows, אחרת השפה תתחלף פעמיים.",
+  "warn.grave": "המקש ` יחליף שפה במקום להקליד `. אם אתם מקלידים ` לעתים קרובות, כבו את \"חסימת המקש\" או בחרו מקש אחר.",
+  "warn.winspace": "Win+Space יטופל על ידי אפליקציה זו במקום תפריט השפות של Windows."
+}

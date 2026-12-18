@@ -1,0 +1,68 @@
+{
+  "_name": "日本語",
+  "_font": "Yu Gothic UI",
+  "_rtl": "false",
+
+  "app.tagline": "好きなキーでキーボードの言語を切り替えます。",
+  "header.enabled": "オン",
+  "header.paused": "一時停止中",
+
+  "tray.settings": "設定…",
+  "tray.pause": "一時停止",
+  "tray.exit": "終了",
+  "tray.paused": "一時停止中",
+
+  "shortcuts.title": "ショートカット",
+  "shortcuts.add": "ショートカットを追加",
+  "shortcuts.empty": "ショートカットはまだありません。追加すると、好きな方法で言語を切り替えられます。",
+  "shortcuts.edit": "編集",
+  "shortcuts.delete": "削除",
+  "shortcuts.passthrough": "キーはアプリにも送られます",
+
+  "action.toggle": "言語を順に切り替え",
+  "action.set": "{0} に切り替え",
+  "trigger.tap": "タップ",
+
+  "cycle.title": "順に切り替える言語",
+  "cycle.desc": "「言語を順に切り替え」は、ここでオンにした言語を順番に切り替えます。",
+
+  "general.title": "全般",
+  "general.startup": "Windows の起動時に開始",
+  "general.startup.desc": "サインイン時に通知領域で自動的に実行します。",
+  "general.osd": "言語バッジを表示",
+  "general.osd.desc": "新しい言語をテキスト カーソルの横に短時間表示します。",
+  "general.tap": "タップの制限時間",
+  "general.tap.desc": "Shift、Ctrl、Alt、Win キーは、この時間内に離した場合のみタップとみなされます。",
+  "general.winkeys": "Windows の組み込みホットキー",
+  "general.winkeys.desc": "ここで Ctrl+Shift または Alt+Shift を使う場合は、Windows 側でオフにしてください。",
+  "general.winkeys.open": "開く",
+
+  "appearance.title": "外観",
+  "appearance.theme": "テーマ",
+  "theme.system": "システム",
+  "theme.light": "ライト",
+  "theme.dark": "ダーク",
+  "appearance.scale": "インターフェイスのサイズ",
+  "appearance.language": "表示言語",
+  "language.system": "Windows に合わせる",
+  "language.add": "翻訳を追加…",
+
+  "footer.folder": "設定フォルダーを開く",
+
+  "dialog.add": "ショートカットの追加",
+  "dialog.edit": "ショートカットの編集",
+  "dialog.key": "ショートカット",
+  "dialog.press": "キーまたはキーの組み合わせを押してください…",
+  "dialog.hint": "1 つのキー、または複数のキーを同時に押してから離します。例: CapsLock、Ctrl+Space、`、Right Shift を 1 回タップ。Esc でキャンセルします。",
+  "dialog.record": "もう一度記録",
+  "dialog.action": "押したときの動作",
+  "dialog.suppress": "キーをブロック",
+  "dialog.suppress.desc": "他のアプリにはキーが送られません。推奨。",
+  "dialog.save": "保存",
+  "dialog.cancel": "キャンセル",
+  "dialog.nokey": "先にショートカットを記録してください。",
+
+  "warn.winconflict": "この組み合わせは Windows でも使われています。Windows のホットキーをオフにしないと、言語が 2 回切り替わります。",
+  "warn.grave": "` キーは ` の入力ではなく言語の切り替えに使われます。` をよく入力する場合は、「キーをブロック」をオフにするか、別のキーを選んでください。",
+  "warn.winspace": "Win+Space は Windows の言語メニューではなく、このアプリで処理されます。"
+}

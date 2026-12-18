@@ -1,0 +1,68 @@
+{
+  "_name": "Українська",
+  "_font": "Segoe UI",
+  "_rtl": "false",
+
+  "app.tagline": "Перемикайте мови клавіатури вибраними клавішами.",
+  "header.enabled": "Увімк.",
+  "header.paused": "Пауза",
+
+  "tray.settings": "Параметри…",
+  "tray.pause": "Призупинити",
+  "tray.exit": "Вийти",
+  "tray.paused": "Призупинено",
+
+  "shortcuts.title": "Сполучення клавіш",
+  "shortcuts.add": "Додати сполучення",
+  "shortcuts.empty": "Сполучень ще немає. Додайте сполучення, щоб перемикати мови по-своєму.",
+  "shortcuts.edit": "Редагувати",
+  "shortcuts.delete": "Видалити",
+  "shortcuts.passthrough": "Клавіша все одно передається програмам",
+
+  "action.toggle": "Перемикати мови по колу",
+  "action.set": "Перейти на {0}",
+  "trigger.tap": "Натиснути",
+
+  "cycle.title": "Мови для перемикання по колу",
+  "cycle.desc": "«Перемикати мови по колу» перебирає мови, увімкнені тут.",
+
+  "general.title": "Загальні",
+  "general.startup": "Запускати разом із Windows",
+  "general.startup.desc": "Автоматично запускатися в області сповіщень під час входу.",
+  "general.osd": "Показувати значок мови",
+  "general.osd.desc": "Ненадовго показувати нову мову поруч із текстовим курсором.",
+  "general.tap": "Час натискання",
+  "general.tap.desc": "Натискання Shift, Ctrl, Alt або Win зараховується, лише якщо клавішу відпущено протягом цього часу.",
+  "general.winkeys": "Вбудовані сполучення клавіш Windows",
+  "general.winkeys.desc": "Якщо ви використовуєте тут Ctrl+Shift або Alt+Shift, вимкніть їх у Windows.",
+  "general.winkeys.open": "Відкрити",
+
+  "appearance.title": "Вигляд",
+  "appearance.theme": "Тема",
+  "theme.system": "Системна",
+  "theme.light": "Світла",
+  "theme.dark": "Темна",
+  "appearance.scale": "Розмір інтерфейсу",
+  "appearance.language": "Мова інтерфейсу",
+  "language.system": "Як у Windows",
+  "language.add": "Додати переклад…",
+
+  "footer.folder": "Відкрити папку параметрів",
+
+  "dialog.add": "Додати сполучення",
+  "dialog.edit": "Редагувати сполучення",
+  "dialog.key": "Сполучення клавіш",
+  "dialog.press": "Натисніть клавішу або сполучення клавіш…",
+  "dialog.hint": "Натисніть одну або кілька клавіш одночасно й відпустіть. Наприклад, CapsLock, Ctrl+Space, ` або одноразове натискання Right Shift. Esc — скасувати.",
+  "dialog.record": "Записати знову",
+  "dialog.action": "Після натискання",
+  "dialog.suppress": "Перехоплювати клавішу",
+  "dialog.suppress.desc": "Інші програми її не отримають. Рекомендовано.",
+  "dialog.save": "Зберегти",
+  "dialog.cancel": "Скасувати",
+  "dialog.nokey": "Спочатку запишіть сполучення клавіш.",
+
+  "warn.winconflict": "Windows також використовує це сполучення. Вимкніть сполучення клавіш Windows, інакше мову буде перемкнуто двічі.",
+  "warn.grave": "Клавіша ` перемикатиме мову замість введення `. Якщо ви часто вводите `, вимкніть «Перехоплювати клавішу» або виберіть іншу клавішу.",
+  "warn.winspace": "Win+Space оброблятиме ця програма замість меню мов Windows."
+}

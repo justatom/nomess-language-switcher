@@ -1,0 +1,68 @@
+{
+  "_name": "Português (Brasil)",
+  "_font": "Segoe UI",
+  "_rtl": "false",
+
+  "app.tagline": "Alterne os idiomas do teclado com as teclas que você escolher.",
+  "header.enabled": "Ativado",
+  "header.paused": "Pausado",
+
+  "tray.settings": "Configurações…",
+  "tray.pause": "Pausar",
+  "tray.exit": "Sair",
+  "tray.paused": "Pausado",
+
+  "shortcuts.title": "Atalhos",
+  "shortcuts.add": "Adicionar atalho",
+  "shortcuts.empty": "Nenhum atalho ainda. Adicione um para alternar idiomas do seu jeito.",
+  "shortcuts.edit": "Editar",
+  "shortcuts.delete": "Excluir",
+  "shortcuts.passthrough": "A tecla ainda chega aos aplicativos",
+
+  "action.toggle": "Alternar idiomas em ciclo",
+  "action.set": "Mudar para {0}",
+  "trigger.tap": "Toque",
+
+  "cycle.title": "Idiomas do ciclo",
+  "cycle.desc": "“Alternar idiomas em ciclo” percorre os idiomas ativados aqui.",
+
+  "general.title": "Geral",
+  "general.startup": "Iniciar com o Windows",
+  "general.startup.desc": "Executar automaticamente na área de notificação ao entrar.",
+  "general.osd": "Mostrar selo do idioma",
+  "general.osd.desc": "Mostra brevemente o novo idioma ao lado do cursor de texto.",
+  "general.tap": "Tempo limite do toque",
+  "general.tap.desc": "Uma tecla Shift, Ctrl, Alt ou Win só conta como toque se for solta dentro deste tempo.",
+  "general.winkeys": "Teclas de atalho internas do Windows",
+  "general.winkeys.desc": "Se você reutilizar Ctrl+Shift ou Alt+Shift aqui, desative-as no Windows.",
+  "general.winkeys.open": "Abrir",
+
+  "appearance.title": "Aparência",
+  "appearance.theme": "Tema",
+  "theme.system": "Sistema",
+  "theme.light": "Claro",
+  "theme.dark": "Escuro",
+  "appearance.scale": "Tamanho da interface",
+  "appearance.language": "Idioma da interface",
+  "language.system": "Igual ao Windows",
+  "language.add": "Adicionar uma tradução…",
+
+  "footer.folder": "Abrir pasta de configurações",
+
+  "dialog.add": "Adicionar atalho",
+  "dialog.edit": "Editar atalho",
+  "dialog.key": "Atalho",
+  "dialog.press": "Pressione uma tecla ou combinação de teclas…",
+  "dialog.hint": "Pressione uma tecla ou várias ao mesmo tempo e solte. Por exemplo, CapsLock, Ctrl+Space, ` ou um toque em Right Shift. Esc cancela.",
+  "dialog.record": "Gravar novamente",
+  "dialog.action": "Ao pressionar",
+  "dialog.suppress": "Bloquear a tecla",
+  "dialog.suppress.desc": "Outros aplicativos não a receberão. Recomendado.",
+  "dialog.save": "Salvar",
+  "dialog.cancel": "Cancelar",
+  "dialog.nokey": "Grave um atalho primeiro.",
+
+  "warn.winconflict": "O Windows também usa esta combinação. Desative a tecla de atalho do Windows ou o idioma mudará duas vezes.",
+  "warn.grave": "A tecla ` vai alternar o idioma em vez de digitar `. Desative “Bloquear a tecla” ou escolha outra tecla se você digita ` com frequência.",
+  "warn.winspace": "Win+Space será tratado por este aplicativo em vez do menu de idiomas do Windows."
+}

@@ -1,0 +1,68 @@
+{
+  "_name": "简体中文",
+  "_font": "Microsoft YaHei UI",
+  "_rtl": "false",
+
+  "app.tagline": "用你选择的按键切换键盘语言。",
+  "header.enabled": "开",
+  "header.paused": "已暂停",
+
+  "tray.settings": "设置…",
+  "tray.pause": "暂停",
+  "tray.exit": "退出",
+  "tray.paused": "已暂停",
+
+  "shortcuts.title": "快捷键",
+  "shortcuts.add": "添加快捷键",
+  "shortcuts.empty": "还没有快捷键。添加一个，按你的方式切换语言。",
+  "shortcuts.edit": "编辑",
+  "shortcuts.delete": "删除",
+  "shortcuts.passthrough": "按键仍会传递给应用",
+
+  "action.toggle": "循环切换语言",
+  "action.set": "切换到 {0}",
+  "trigger.tap": "轻按",
+
+  "cycle.title": "要循环切换的语言",
+  "cycle.desc": "“循环切换语言”会在此处启用的语言之间依次切换。",
+
+  "general.title": "常规",
+  "general.startup": "随 Windows 启动",
+  "general.startup.desc": "登录时自动在通知区域中运行。",
+  "general.osd": "显示语言标识",
+  "general.osd.desc": "在文本光标旁短暂显示新语言。",
+  "general.tap": "轻按时限",
+  "general.tap.desc": "Shift、Ctrl、Alt 或 Win 键仅在此时间内松开才算作轻按。",
+  "general.winkeys": "Windows 内置快捷键",
+  "general.winkeys.desc": "如果在此处重用 Ctrl+Shift 或 Alt+Shift，请在 Windows 中将其关闭。",
+  "general.winkeys.open": "打开",
+
+  "appearance.title": "外观",
+  "appearance.theme": "主题",
+  "theme.system": "系统",
+  "theme.light": "浅色",
+  "theme.dark": "深色",
+  "appearance.scale": "界面大小",
+  "appearance.language": "界面语言",
+  "language.system": "与 Windows 一致",
+  "language.add": "添加翻译…",
+
+  "footer.folder": "打开设置文件夹",
+
+  "dialog.add": "添加快捷键",
+  "dialog.edit": "编辑快捷键",
+  "dialog.key": "快捷键",
+  "dialog.press": "按下一个键或组合键…",
+  "dialog.hint": "按下一个键或同时按下多个键，然后松开。例如 CapsLock、Ctrl+Space、` 或轻按一下 Right Shift。按 Esc 取消。",
+  "dialog.record": "重新录制",
+  "dialog.action": "按下时",
+  "dialog.suppress": "拦截按键",
+  "dialog.suppress.desc": "其他应用不会收到该按键。推荐。",
+  "dialog.save": "保存",
+  "dialog.cancel": "取消",
+  "dialog.nokey": "请先录制快捷键。",
+
+  "warn.winconflict": "Windows 也使用此组合键。请关闭 Windows 快捷键，否则语言会切换两次。",
+  "warn.grave": "` 键将用于切换语言，而不再输入 `。如果你经常输入 `，请关闭“拦截按键”或选择其他按键。",
+  "warn.winspace": "Win+Space 将由此应用处理，而不是打开 Windows 语言菜单。"
+}

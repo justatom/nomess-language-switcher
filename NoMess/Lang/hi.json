@@ -1,0 +1,68 @@
+{
+  "_name": "हिन्दी",
+  "_font": "Nirmala UI",
+  "_rtl": "false",
+
+  "app.tagline": "अपनी चुनी हुई कुंजियों से कीबोर्ड भाषा बदलें।",
+  "header.enabled": "चालू",
+  "header.paused": "रुका हुआ",
+
+  "tray.settings": "सेटिंग्स…",
+  "tray.pause": "रोकें",
+  "tray.exit": "बाहर निकलें",
+  "tray.paused": "रुका हुआ",
+
+  "shortcuts.title": "शॉर्टकट",
+  "shortcuts.add": "शॉर्टकट जोड़ें",
+  "shortcuts.empty": "अभी कोई शॉर्टकट नहीं है। अपने तरीके से भाषा बदलने के लिए एक जोड़ें।",
+  "shortcuts.edit": "संपादित करें",
+  "shortcuts.delete": "हटाएँ",
+  "shortcuts.passthrough": "कुंजी फिर भी ऐप्स तक पहुँचती है",
+
+  "action.toggle": "भाषाएँ बारी-बारी से बदलें",
+  "action.set": "{0} पर स्विच करें",
+  "trigger.tap": "टैप",
+
+  "cycle.title": "बारी-बारी से बदलने वाली भाषाएँ",
+  "cycle.desc": "“भाषाएँ बारी-बारी से बदलें” यहाँ चालू की गई भाषाओं के बीच क्रम से बदलता है।",
+
+  "general.title": "सामान्य",
+  "general.startup": "Windows के साथ प्रारंभ करें",
+  "general.startup.desc": "साइन इन करने पर सूचना क्षेत्र में स्वचालित रूप से चलाएँ।",
+  "general.osd": "भाषा बैज दिखाएँ",
+  "general.osd.desc": "टेक्स्ट कर्सर के पास नई भाषा कुछ देर के लिए दिखाएँ।",
+  "general.tap": "टैप समय सीमा",
+  "general.tap.desc": "Shift, Ctrl, Alt या Win कुंजी को टैप तभी माना जाता है जब उसे इस समय के भीतर छोड़ा जाए।",
+  "general.winkeys": "Windows की अंतर्निहित हॉटकी",
+  "general.winkeys.desc": "यदि आप यहाँ Ctrl+Shift या Alt+Shift का उपयोग करते हैं, तो उन्हें Windows में बंद करें।",
+  "general.winkeys.open": "खोलें",
+
+  "appearance.title": "रूप-रंग",
+  "appearance.theme": "थीम",
+  "theme.system": "सिस्टम",
+  "theme.light": "हल्का",
+  "theme.dark": "गहरा",
+  "appearance.scale": "इंटरफ़ेस का आकार",
+  "appearance.language": "इंटरफ़ेस भाषा",
+  "language.system": "Windows के अनुसार",
+  "language.add": "अनुवाद जोड़ें…",
+
+  "footer.folder": "सेटिंग्स फ़ोल्डर खोलें",
+
+  "dialog.add": "शॉर्टकट जोड़ें",
+  "dialog.edit": "शॉर्टकट संपादित करें",
+  "dialog.key": "शॉर्टकट",
+  "dialog.press": "कोई कुंजी या कुंजी संयोजन दबाएँ…",
+  "dialog.hint": "एक कुंजी या कई कुंजियाँ एक साथ दबाएँ, फिर छोड़ दें। उदाहरण: CapsLock, Ctrl+Space, ` या Right Shift को एक बार टैप करना। Esc रद्द करता है।",
+  "dialog.record": "फिर से रिकॉर्ड करें",
+  "dialog.action": "दबाने पर",
+  "dialog.suppress": "कुंजी रोकें",
+  "dialog.suppress.desc": "अन्य ऐप्स को यह नहीं मिलेगी। अनुशंसित।",
+  "dialog.save": "सहेजें",
+  "dialog.cancel": "रद्द करें",
+  "dialog.nokey": "पहले कोई शॉर्टकट रिकॉर्ड करें।",
+
+  "warn.winconflict": "Windows भी इस संयोजन का उपयोग करता है। Windows हॉटकी बंद करें, नहीं तो भाषा दो बार बदलेगी।",
+  "warn.grave": "` कुंजी ` टाइप करने के बजाय भाषा बदलेगी। यदि आप ` अक्सर टाइप करते हैं, तो “कुंजी रोकें” बंद करें या कोई दूसरी कुंजी चुनें।",
+  "warn.winspace": "Win+Space को Windows भाषा मेनू के बजाय यह ऐप संभालेगा।"
+}

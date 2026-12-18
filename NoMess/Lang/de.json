@@ -1,0 +1,68 @@
+{
+  "_name": "Deutsch",
+  "_font": "Segoe UI",
+  "_rtl": "false",
+
+  "app.tagline": "Tastatursprachen mit frei wählbaren Tasten wechseln.",
+  "header.enabled": "Ein",
+  "header.paused": "Angehalten",
+
+  "tray.settings": "Einstellungen…",
+  "tray.pause": "Anhalten",
+  "tray.exit": "Beenden",
+  "tray.paused": "Angehalten",
+
+  "shortcuts.title": "Tastenkombinationen",
+  "shortcuts.add": "Tastenkombination hinzufügen",
+  "shortcuts.empty": "Noch keine Tastenkombinationen. Fügen Sie eine hinzu, um Sprachen nach Ihren Wünschen zu wechseln.",
+  "shortcuts.edit": "Bearbeiten",
+  "shortcuts.delete": "Löschen",
+  "shortcuts.passthrough": "Taste wird weiterhin an Apps gesendet",
+
+  "action.toggle": "Sprachen durchlaufen",
+  "action.set": "Zu {0} wechseln",
+  "trigger.tap": "Tippen",
+
+  "cycle.title": "Zu durchlaufende Sprachen",
+  "cycle.desc": "„Sprachen durchlaufen“ wechselt nacheinander zwischen den hier aktivierten Sprachen.",
+
+  "general.title": "Allgemein",
+  "general.startup": "Mit Windows starten",
+  "general.startup.desc": "Bei der Anmeldung automatisch im Infobereich ausführen.",
+  "general.osd": "Sprachanzeige einblenden",
+  "general.osd.desc": "Die neue Sprache kurz neben dem Textcursor anzeigen.",
+  "general.tap": "Zeitlimit für Tippen",
+  "general.tap.desc": "Shift, Ctrl, Alt oder Win gilt nur dann als Tippen, wenn die Taste innerhalb dieser Zeit losgelassen wird.",
+  "general.winkeys": "Integrierte Windows-Tastenkombinationen",
+  "general.winkeys.desc": "Wenn Sie Ctrl+Shift oder Alt+Shift hier verwenden, deaktivieren Sie diese in Windows.",
+  "general.winkeys.open": "Öffnen",
+
+  "appearance.title": "Darstellung",
+  "appearance.theme": "Design",
+  "theme.system": "System",
+  "theme.light": "Hell",
+  "theme.dark": "Dunkel",
+  "appearance.scale": "Größe der Oberfläche",
+  "appearance.language": "Sprache der Oberfläche",
+  "language.system": "Wie Windows",
+  "language.add": "Übersetzung hinzufügen…",
+
+  "footer.folder": "Einstellungsordner öffnen",
+
+  "dialog.add": "Tastenkombination hinzufügen",
+  "dialog.edit": "Tastenkombination bearbeiten",
+  "dialog.key": "Tastenkombination",
+  "dialog.press": "Drücken Sie eine Taste oder Tastenkombination…",
+  "dialog.hint": "Drücken Sie eine oder mehrere Tasten gleichzeitig und lassen Sie sie dann los. Zum Beispiel CapsLock, Ctrl+Space, ` oder einmaliges Tippen auf Right Shift. Esc bricht ab.",
+  "dialog.record": "Erneut aufnehmen",
+  "dialog.action": "Beim Drücken",
+  "dialog.suppress": "Taste abfangen",
+  "dialog.suppress.desc": "Andere Apps erhalten sie nicht. Empfohlen.",
+  "dialog.save": "Speichern",
+  "dialog.cancel": "Abbrechen",
+  "dialog.nokey": "Nehmen Sie zuerst eine Tastenkombination auf.",
+
+  "warn.winconflict": "Windows verwendet diese Kombination ebenfalls. Deaktivieren Sie die Windows-Tastenkombination, sonst wird die Sprache zweimal gewechselt.",
+  "warn.grave": "Die Taste ` wechselt dann die Sprache, statt ` einzugeben. Wenn Sie ` häufig eingeben, deaktivieren Sie „Taste abfangen“ oder wählen Sie eine andere Taste.",
+  "warn.winspace": "Win+Space wird von dieser App statt vom Windows-Sprachmenü verarbeitet."
+}

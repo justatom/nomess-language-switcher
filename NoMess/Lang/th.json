@@ -1,0 +1,68 @@
+{
+  "_name": "ไทย",
+  "_font": "Leelawadee UI",
+  "_rtl": "false",
+
+  "app.tagline": "สลับภาษาคีย์บอร์ดด้วยปุ่มที่คุณเลือกเอง",
+  "header.enabled": "เปิด",
+  "header.paused": "หยุดชั่วคราว",
+
+  "tray.settings": "การตั้งค่า…",
+  "tray.pause": "หยุดชั่วคราว",
+  "tray.exit": "ออก",
+  "tray.paused": "หยุดชั่วคราว",
+
+  "shortcuts.title": "ปุ่มลัด",
+  "shortcuts.add": "เพิ่มปุ่มลัด",
+  "shortcuts.empty": "ยังไม่มีปุ่มลัด เพิ่มปุ่มลัดเพื่อสลับภาษาในแบบของคุณ",
+  "shortcuts.edit": "แก้ไข",
+  "shortcuts.delete": "ลบ",
+  "shortcuts.passthrough": "แอปยังคงได้รับปุ่มนี้",
+
+  "action.toggle": "วนเปลี่ยนภาษา",
+  "action.set": "สลับเป็น {0}",
+  "trigger.tap": "แตะ",
+
+  "cycle.title": "ภาษาที่จะวนเปลี่ยน",
+  "cycle.desc": "“วนเปลี่ยนภาษา” จะสลับไปตามลำดับภาษาที่เปิดไว้ที่นี่",
+
+  "general.title": "ทั่วไป",
+  "general.startup": "เริ่มพร้อม Windows",
+  "general.startup.desc": "ทำงานในพื้นที่แจ้งเตือนโดยอัตโนมัติเมื่อคุณลงชื่อเข้าใช้",
+  "general.osd": "แสดงป้ายภาษา",
+  "general.osd.desc": "แสดงภาษาใหม่ข้างเคอร์เซอร์ข้อความชั่วครู่",
+  "general.tap": "ระยะเวลาการแตะ",
+  "general.tap.desc": "ปุ่ม Shift, Ctrl, Alt หรือ Win จะนับเป็นการแตะก็ต่อเมื่อปล่อยภายในเวลานี้",
+  "general.winkeys": "ปุ่มลัดในตัวของ Windows",
+  "general.winkeys.desc": "หากใช้ Ctrl+Shift หรือ Alt+Shift ที่นี่ ให้ปิดปุ่มลัดเหล่านั้นใน Windows",
+  "general.winkeys.open": "เปิด",
+
+  "appearance.title": "ลักษณะที่ปรากฏ",
+  "appearance.theme": "ธีม",
+  "theme.system": "ระบบ",
+  "theme.light": "สว่าง",
+  "theme.dark": "มืด",
+  "appearance.scale": "ขนาดอินเทอร์เฟซ",
+  "appearance.language": "ภาษาของอินเทอร์เฟซ",
+  "language.system": "ตาม Windows",
+  "language.add": "เพิ่มคำแปล…",
+
+  "footer.folder": "เปิดโฟลเดอร์การตั้งค่า",
+
+  "dialog.add": "เพิ่มปุ่มลัด",
+  "dialog.edit": "แก้ไขปุ่มลัด",
+  "dialog.key": "ปุ่มลัด",
+  "dialog.press": "กดปุ่มหรือชุดปุ่ม…",
+  "dialog.hint": "กดปุ่มเดียวหรือหลายปุ่มพร้อมกัน แล้วปล่อย เช่น CapsLock, Ctrl+Space, ` หรือแตะ Right Shift ครั้งเดียว กด Esc เพื่อยกเลิก",
+  "dialog.record": "กดใหม่อีกครั้ง",
+  "dialog.action": "เมื่อกด",
+  "dialog.suppress": "ดักปุ่มไว้",
+  "dialog.suppress.desc": "แอปอื่นจะไม่ได้รับปุ่มนี้ แนะนำให้เปิด",
+  "dialog.save": "บันทึก",
+  "dialog.cancel": "ยกเลิก",
+  "dialog.nokey": "กรุณากดปุ่มลัดก่อน",
+
+  "warn.winconflict": "Windows ใช้ชุดปุ่มนี้เช่นกัน ปิดปุ่มลัดของ Windows มิฉะนั้นภาษาจะสลับสองครั้ง",
+  "warn.grave": "ปุ่ม ` จะใช้สลับภาษาแทนการพิมพ์ ` หากคุณพิมพ์ ` บ่อย ให้ปิด “ดักปุ่มไว้” หรือเลือกปุ่มอื่น",
+  "warn.winspace": "แอปนี้จะจัดการ Win+Space แทนเมนูภาษาของ Windows"
+}

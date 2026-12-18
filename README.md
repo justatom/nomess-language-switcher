@@ -1,0 +1,46 @@
+# NoMess Language Switcher
+
+Switch keyboard languages on Windows with keys you choose — instantly and reliably.
+A small tray app (`NoMessLanguageSwitcher.exe`, ~400 KB) that replaces the slow, flaky `` ` `` / Win+Space switching.
+
+## Why it's faster than Windows' own hotkeys
+- **Fires on key-down.** Windows' grave-accent toggle waits for key-up and silently cancels if you start typing too fast.
+- **Never waits for the app.** The switch request is posted to the window that actually receives typing, so a busy app can't stall it.
+- **Works in WebView2 / Electron apps** (Teams, Slack, VS Code…): it targets the focused child window, which lives in a different process than the main window.
+- **One key per language.** "Switch to TH" always lands on Thai, however many times you press it — no guessing what the current language is.
+
+## Features
+| | |
+|---|---|
+| Shortcuts | Single keys and combos (`CapsLock`, `` ` ``, `Ctrl+Space`, `F13`…) fire on press and can be swallowed. Modifier taps (tap `Right Shift`, `Left Ctrl`, `Right Alt`…) fire on release if nothing else was pressed or clicked. |
+| Actions | Cycle through chosen languages, or switch straight to one language. |
+| Badge | A short language badge next to the text cursor, and a tray icon coloured per language. |
+| Start with Windows | On by default; stored in the config (`StartWithWindows`) and kept in sync with `HKCU\…\Run`, re-pointed automatically if the exe moves. At sign-in it starts quietly in the tray. |
+| Themes | System / Light / Dark, follows Windows live in System mode. Colour pairs meet WCAG AA (body text ≥ 13:1, secondary ≥ 6.5:1, accent buttons ≥ 5.3:1). Dark title bar and scroll bars. |
+| Interface size | 80 – 200 % on top of Windows display scaling, per-monitor DPI aware. |
+| Interface language | English by default. 26 built-in: English, ไทย, 简体中文, 繁體中文, 日本語, 한국어, Tiếng Việt, Bahasa Indonesia, Bahasa Melayu, Filipino, हिन्दी, বাংলা, العربية, فارسی, עברית, Türkçe, Русский, Українська, Polski, Čeština, Deutsch, Français, Español, Português (Brasil), Italiano, Nederlands — plus "Match Windows". Arabic, Persian and Hebrew use a mirrored right-to-left layout. |
+| Any other language | Appearance → Interface language → **Add a translation…** opens a `lang` folder with an English template. Save it as `<code>.json` (e.g. `sw.json`, `km.json`), translate, restart. A file with a built-in code overrides that translation. |
+
+## Use
+1. Run `NoMessLanguageSwitcher.exe` (needs the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)). Settings open on first launch; afterwards click the tray icon.
+2. **Add shortcut** → press the key(s) → choose what it does → **Save**. Changes apply immediately.
+3. Default: `CapsLock` = cycle languages (`Shift+CapsLock` still toggles Caps Lock). Try tap `Left Shift` = EN and tap `Right Shift` = TH.
+4. If you reuse `Alt+Shift` / `Ctrl+Shift`, turn the Windows hotkey off (General → Windows' built-in hotkeys → Open), or the language switches twice.
+
+Settings live in `NoMess.config.json` next to the exe (or `%APPDATA%\NoMess Language Switcher` if that folder isn't writable). Settings from the earlier *LangKey* build are migrated automatically. Run with `--debug` to write `NoMess.log`.
+
+## Known limits
+- Windows running as Administrator only accept the switch if this app also runs as Administrator (Windows security rule).
+- Sign-in, lock and UAC screens are off-limits to every app.
+- Built-in translations other than English and Thai were machine-drafted; corrections are welcome via a `lang\<code>.json` file.
+
+## Code (`NoMess/`)
+- `HotkeyEngine.cs` — low-level keyboard/mouse hook, tap/combo detection, shortcut recording
+- `LayoutSwitcher.cs` — finds the window that receives typing, reads and switches its layout
+- `TrayContext.cs` — tray icon and menu, badge, theme/language changes, start-with-Windows sync
+- `SettingsForm.cs`, `BindingDialog.cs` — the windows (explicit layout, mirrored for RTL)
+- `Controls.cs` — owner-drawn toggle, segmented control, stepper, dropdown, key caps, cards
+- `Theme.cs` — palettes, scaling, fonts, dark title bar/scroll bars, themed menus
+- `I18n.cs`, `Lang/*.json` — translations (embedded) + user `lang` folder
+- Build: `dotnet publish NoMess -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o dist`
+- Dev: `--render <folder> [--theme light|dark] [--lang th] [--scale 150]` saves screenshots of the windows; `--make-icon app.ico` regenerates the icon.

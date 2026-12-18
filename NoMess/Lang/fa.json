@@ -1,0 +1,68 @@
+{
+  "_name": "فارسی",
+  "_font": "Segoe UI",
+  "_rtl": "true",
+
+  "app.tagline": "زبان صفحه‌کلید را با کلیدهای دلخواه خود عوض کنید.",
+  "header.enabled": "روشن",
+  "header.paused": "موقتاً متوقف",
+
+  "tray.settings": "تنظیمات…",
+  "tray.pause": "توقف موقت",
+  "tray.exit": "خروج",
+  "tray.paused": "موقتاً متوقف",
+
+  "shortcuts.title": "میان‌برها",
+  "shortcuts.add": "افزودن میان‌بر",
+  "shortcuts.empty": "هنوز میان‌بری وجود ندارد. یکی اضافه کنید تا زبان را به روش خودتان عوض کنید.",
+  "shortcuts.edit": "ویرایش",
+  "shortcuts.delete": "حذف",
+  "shortcuts.passthrough": "کلید همچنان به برنامه‌ها می‌رسد",
+
+  "action.toggle": "چرخش بین زبان‌ها",
+  "action.set": "رفتن به {0}",
+  "trigger.tap": "ضربه",
+
+  "cycle.title": "زبان‌های چرخشی",
+  "cycle.desc": "«چرخش بین زبان‌ها» به‌ترتیب بین زبان‌هایی که اینجا روشن شده‌اند جابه‌جا می‌شود.",
+
+  "general.title": "عمومی",
+  "general.startup": "شروع همراه با Windows",
+  "general.startup.desc": "هنگام ورود به سیستم، به‌طور خودکار در ناحیه اعلان اجرا شود.",
+  "general.osd": "نمایش نشان زبان",
+  "general.osd.desc": "زبان جدید برای لحظه‌ای کنار مکان‌نمای متن نشان داده شود.",
+  "general.tap": "مهلت ضربه",
+  "general.tap.desc": "کلید Shift، Ctrl، Alt یا Win فقط وقتی ضربه حساب می‌شود که در این مدت رها شود.",
+  "general.winkeys": "کلیدهای میان‌بر داخلی Windows",
+  "general.winkeys.desc": "اگر از Ctrl+Shift یا Alt+Shift در اینجا استفاده می‌کنید، آن‌ها را در Windows خاموش کنید.",
+  "general.winkeys.open": "باز کردن",
+
+  "appearance.title": "ظاهر",
+  "appearance.theme": "زمینه",
+  "theme.system": "سیستم",
+  "theme.light": "روشن",
+  "theme.dark": "تیره",
+  "appearance.scale": "اندازه رابط",
+  "appearance.language": "زبان رابط",
+  "language.system": "مطابق Windows",
+  "language.add": "افزودن ترجمه…",
+
+  "footer.folder": "باز کردن پوشه تنظیمات",
+
+  "dialog.add": "افزودن میان‌بر",
+  "dialog.edit": "ویرایش میان‌بر",
+  "dialog.key": "میان‌بر",
+  "dialog.press": "یک کلید یا ترکیب کلید را فشار دهید…",
+  "dialog.hint": "یک کلید یا چند کلید را با هم فشار دهید و سپس رها کنید. مثلاً CapsLock، Ctrl+Space، ` یا یک ضربه روی Right Shift. با Esc لغو می‌شود.",
+  "dialog.record": "ضبط دوباره",
+  "dialog.action": "هنگام فشردن",
+  "dialog.suppress": "مسدود کردن کلید",
+  "dialog.suppress.desc": "برنامه‌های دیگر آن را دریافت نمی‌کنند. توصیه می‌شود.",
+  "dialog.save": "ذخیره",
+  "dialog.cancel": "لغو",
+  "dialog.nokey": "ابتدا یک میان‌بر ضبط کنید.",
+
+  "warn.winconflict": "Windows هم از این ترکیب استفاده می‌کند. کلید میان‌بر Windows را خاموش کنید، وگرنه زبان دو بار عوض می‌شود.",
+  "warn.grave": "کلید ` به‌جای تایپ ` زبان را عوض می‌کند. اگر زیاد ` تایپ می‌کنید، «مسدود کردن کلید» را خاموش کنید یا کلید دیگری انتخاب کنید.",
+  "warn.winspace": "Win+Space به‌جای منوی زبان Windows توسط این برنامه کنترل می‌شود."
+}

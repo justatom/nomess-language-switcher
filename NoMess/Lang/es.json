@@ -1,0 +1,68 @@
+{
+  "_name": "Español",
+  "_font": "Segoe UI",
+  "_rtl": "false",
+
+  "app.tagline": "Cambia el idioma del teclado con las teclas que elijas.",
+  "header.enabled": "Activado",
+  "header.paused": "En pausa",
+
+  "tray.settings": "Configuración…",
+  "tray.pause": "Pausar",
+  "tray.exit": "Salir",
+  "tray.paused": "En pausa",
+
+  "shortcuts.title": "Métodos abreviados",
+  "shortcuts.add": "Agregar método abreviado",
+  "shortcuts.empty": "Aún no hay métodos abreviados. Agrega uno para cambiar de idioma a tu manera.",
+  "shortcuts.edit": "Editar",
+  "shortcuts.delete": "Eliminar",
+  "shortcuts.passthrough": "La tecla sigue llegando a las aplicaciones",
+
+  "action.toggle": "Alternar idiomas",
+  "action.set": "Cambiar a {0}",
+  "trigger.tap": "Pulsar",
+
+  "cycle.title": "Idiomas para alternar",
+  "cycle.desc": "«Alternar idiomas» recorre los idiomas activados aquí.",
+
+  "general.title": "General",
+  "general.startup": "Iniciar con Windows",
+  "general.startup.desc": "Ejecutar automáticamente en el área de notificación al iniciar sesión.",
+  "general.osd": "Mostrar indicador de idioma",
+  "general.osd.desc": "Muestra brevemente el nuevo idioma junto al cursor de texto.",
+  "general.tap": "Límite de tiempo de pulsación",
+  "general.tap.desc": "Una tecla Shift, Ctrl, Alt o Win cuenta como pulsación solo si se suelta dentro de este tiempo.",
+  "general.winkeys": "Teclas de acceso rápido integradas de Windows",
+  "general.winkeys.desc": "Si reutilizas Ctrl+Shift o Alt+Shift aquí, desactívalas en Windows.",
+  "general.winkeys.open": "Abrir",
+
+  "appearance.title": "Apariencia",
+  "appearance.theme": "Tema",
+  "theme.system": "Sistema",
+  "theme.light": "Claro",
+  "theme.dark": "Oscuro",
+  "appearance.scale": "Tamaño de la interfaz",
+  "appearance.language": "Idioma de la interfaz",
+  "language.system": "Igual que Windows",
+  "language.add": "Agregar una traducción…",
+
+  "footer.folder": "Abrir carpeta de configuración",
+
+  "dialog.add": "Agregar método abreviado",
+  "dialog.edit": "Editar método abreviado",
+  "dialog.key": "Método abreviado",
+  "dialog.press": "Presiona una tecla o una combinación de teclas…",
+  "dialog.hint": "Presiona una tecla o varias a la vez y suéltalas. Por ejemplo CapsLock, Ctrl+Space, ` o una pulsación de Right Shift. Esc cancela.",
+  "dialog.record": "Volver a grabar",
+  "dialog.action": "Al presionar",
+  "dialog.suppress": "Bloquear la tecla",
+  "dialog.suppress.desc": "Las demás aplicaciones no la recibirán. Recomendado.",
+  "dialog.save": "Guardar",
+  "dialog.cancel": "Cancelar",
+  "dialog.nokey": "Primero graba un método abreviado.",
+
+  "warn.winconflict": "Windows también usa esta combinación. Desactiva la tecla de acceso rápido de Windows o el idioma cambiará dos veces.",
+  "warn.grave": "La tecla ` cambiará el idioma en lugar de escribir `. Desactiva «Bloquear la tecla» o elige otra tecla si escribes ` a menudo.",
+  "warn.winspace": "Esta aplicación controlará Win+Space en lugar del menú de idiomas de Windows."
+}

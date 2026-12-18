@@ -1,0 +1,68 @@
+{
+  "_name": "العربية",
+  "_font": "Segoe UI",
+  "_rtl": "true",
+
+  "app.tagline": "بدّل لغات لوحة المفاتيح بمفاتيح تختارها.",
+  "header.enabled": "تشغيل",
+  "header.paused": "متوقف مؤقتاً",
+
+  "tray.settings": "الإعدادات…",
+  "tray.pause": "إيقاف مؤقت",
+  "tray.exit": "خروج",
+  "tray.paused": "متوقف مؤقتاً",
+
+  "shortcuts.title": "الاختصارات",
+  "shortcuts.add": "إضافة اختصار",
+  "shortcuts.empty": "لا توجد اختصارات بعد. أضف اختصاراً لتبديل اللغات بطريقتك.",
+  "shortcuts.edit": "تحرير",
+  "shortcuts.delete": "حذف",
+  "shortcuts.passthrough": "يصل المفتاح إلى التطبيقات أيضاً",
+
+  "action.toggle": "التنقل بين اللغات",
+  "action.set": "التبديل إلى {0}",
+  "trigger.tap": "اضغط",
+
+  "cycle.title": "لغات التنقل",
+  "cycle.desc": "ينتقل «التنقل بين اللغات» عبر اللغات التي تم تشغيلها هنا.",
+
+  "general.title": "عام",
+  "general.startup": "البدء مع Windows",
+  "general.startup.desc": "التشغيل تلقائياً في منطقة الإعلامات عند تسجيل الدخول.",
+  "general.osd": "إظهار شارة اللغة",
+  "general.osd.desc": "إظهار اللغة الجديدة لفترة وجيزة بجوار مؤشر النص.",
+  "general.tap": "مهلة الضغطة",
+  "general.tap.desc": "لا يُحتسب الضغط على Shift أو Ctrl أو Alt أو Win ضغطةً إلا إذا تم تحريره خلال هذه المدة.",
+  "general.winkeys": "مفاتيح التشغيل السريع المضمّنة في Windows",
+  "general.winkeys.desc": "إذا كنت تستخدم Ctrl+Shift أو Alt+Shift هنا، فأوقف تشغيلها في Windows.",
+  "general.winkeys.open": "فتح",
+
+  "appearance.title": "المظهر",
+  "appearance.theme": "النُسق",
+  "theme.system": "النظام",
+  "theme.light": "فاتح",
+  "theme.dark": "داكن",
+  "appearance.scale": "حجم الواجهة",
+  "appearance.language": "لغة الواجهة",
+  "language.system": "مطابقة Windows",
+  "language.add": "إضافة ترجمة…",
+
+  "footer.folder": "فتح مجلد الإعدادات",
+
+  "dialog.add": "إضافة اختصار",
+  "dialog.edit": "تحرير الاختصار",
+  "dialog.key": "الاختصار",
+  "dialog.press": "اضغط على مفتاح أو مجموعة مفاتيح…",
+  "dialog.hint": "اضغط على مفتاح واحد أو عدة مفاتيح معاً، ثم حررها. مثلاً CapsLock أو Ctrl+Space أو ` أو ضغطة واحدة على Right Shift. اضغط Esc للإلغاء.",
+  "dialog.record": "إعادة التسجيل",
+  "dialog.action": "عند الضغط",
+  "dialog.suppress": "حجب المفتاح",
+  "dialog.suppress.desc": "لن تتلقاه التطبيقات الأخرى. موصى به.",
+  "dialog.save": "حفظ",
+  "dialog.cancel": "إلغاء الأمر",
+  "dialog.nokey": "سجّل اختصاراً أولاً.",
+
+  "warn.winconflict": "يستخدم Windows هذه المجموعة أيضاً. أوقف تشغيل مفتاح التشغيل السريع في Windows، وإلا ستتبدل اللغة مرتين.",
+  "warn.grave": "سيبدّل المفتاح ` اللغة بدلاً من كتابة `. أوقف تشغيل «حجب المفتاح» أو اختر مفتاحاً آخر إذا كنت تكتب ` كثيراً.",
+  "warn.winspace": "سيعالج هذا التطبيق Win+Space بدلاً من قائمة اللغات في Windows."
+}

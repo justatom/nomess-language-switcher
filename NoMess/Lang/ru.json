@@ -1,0 +1,68 @@
+{
+  "_name": "Русский",
+  "_font": "Segoe UI",
+  "_rtl": "false",
+
+  "app.tagline": "Переключайте языки клавиатуры выбранными клавишами.",
+  "header.enabled": "Вкл.",
+  "header.paused": "Пауза",
+
+  "tray.settings": "Параметры…",
+  "tray.pause": "Приостановить",
+  "tray.exit": "Выход",
+  "tray.paused": "Приостановлено",
+
+  "shortcuts.title": "Сочетания клавиш",
+  "shortcuts.add": "Добавить сочетание",
+  "shortcuts.empty": "Сочетаний пока нет. Добавьте сочетание, чтобы переключать языки по-своему.",
+  "shortcuts.edit": "Изменить",
+  "shortcuts.delete": "Удалить",
+  "shortcuts.passthrough": "Клавиша по-прежнему передается приложениям",
+
+  "action.toggle": "Переключать языки по кругу",
+  "action.set": "Переключить на {0}",
+  "trigger.tap": "Нажать",
+
+  "cycle.title": "Языки для переключения по кругу",
+  "cycle.desc": "«Переключать языки по кругу» перебирает языки, включенные здесь.",
+
+  "general.title": "Общие",
+  "general.startup": "Запускать вместе с Windows",
+  "general.startup.desc": "Автоматически запускаться в области уведомлений при входе в систему.",
+  "general.osd": "Показывать значок языка",
+  "general.osd.desc": "Ненадолго показывать новый язык рядом с текстовым курсором.",
+  "general.tap": "Время нажатия",
+  "general.tap.desc": "Нажатие Shift, Ctrl, Alt или Win засчитывается, только если клавиша отпущена в течение этого времени.",
+  "general.winkeys": "Встроенные сочетания клавиш Windows",
+  "general.winkeys.desc": "Если вы используете здесь Ctrl+Shift или Alt+Shift, отключите их в Windows.",
+  "general.winkeys.open": "Открыть",
+
+  "appearance.title": "Оформление",
+  "appearance.theme": "Тема",
+  "theme.system": "Системная",
+  "theme.light": "Светлая",
+  "theme.dark": "Темная",
+  "appearance.scale": "Размер интерфейса",
+  "appearance.language": "Язык интерфейса",
+  "language.system": "Как в Windows",
+  "language.add": "Добавить перевод…",
+
+  "footer.folder": "Открыть папку параметров",
+
+  "dialog.add": "Добавить сочетание",
+  "dialog.edit": "Изменить сочетание",
+  "dialog.key": "Сочетание клавиш",
+  "dialog.press": "Нажмите клавишу или сочетание клавиш…",
+  "dialog.hint": "Нажмите одну или несколько клавиш одновременно и отпустите. Например, CapsLock, Ctrl+Space, ` или однократное нажатие Right Shift. Esc — отмена.",
+  "dialog.record": "Записать заново",
+  "dialog.action": "При нажатии",
+  "dialog.suppress": "Перехватывать клавишу",
+  "dialog.suppress.desc": "Другие приложения не получат ее. Рекомендуется.",
+  "dialog.save": "Сохранить",
+  "dialog.cancel": "Отмена",
+  "dialog.nokey": "Сначала запишите сочетание клавиш.",
+
+  "warn.winconflict": "Windows тоже использует это сочетание. Отключите сочетание клавиш Windows, иначе язык переключится дважды.",
+  "warn.grave": "Клавиша ` будет переключать язык вместо ввода `. Если вы часто вводите `, отключите «Перехватывать клавишу» или выберите другую клавишу.",
+  "warn.winspace": "Win+Space будет обрабатываться этим приложением вместо меню языков Windows."
+}

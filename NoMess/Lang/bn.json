@@ -1,0 +1,68 @@
+{
+  "_name": "বাংলা",
+  "_font": "Nirmala UI",
+  "_rtl": "false",
+
+  "app.tagline": "আপনার বেছে নেওয়া কী দিয়ে কীবোর্ডের ভাষা পরিবর্তন করুন।",
+  "header.enabled": "চালু",
+  "header.paused": "বিরতিতে",
+
+  "tray.settings": "সেটিংস…",
+  "tray.pause": "বিরতি দিন",
+  "tray.exit": "প্রস্থান",
+  "tray.paused": "বিরতিতে",
+
+  "shortcuts.title": "শর্টকাট",
+  "shortcuts.add": "শর্টকাট যোগ করুন",
+  "shortcuts.empty": "এখনও কোনো শর্টকাট নেই। নিজের মতো করে ভাষা বদলাতে একটি যোগ করুন।",
+  "shortcuts.edit": "সম্পাদনা",
+  "shortcuts.delete": "মুছুন",
+  "shortcuts.passthrough": "কী তবুও অ্যাপে পৌঁছায়",
+
+  "action.toggle": "ভাষা পালাক্রমে বদলান",
+  "action.set": "{0}-এ যান",
+  "trigger.tap": "ট্যাপ",
+
+  "cycle.title": "পালাক্রমে বদলানোর ভাষা",
+  "cycle.desc": "“ভাষা পালাক্রমে বদলান” এখানে চালু থাকা ভাষাগুলোর মধ্যে একে একে বদলায়।",
+
+  "general.title": "সাধারণ",
+  "general.startup": "Windows-এর সাথে শুরু করুন",
+  "general.startup.desc": "সাইন ইন করলে বিজ্ঞপ্তি এলাকায় স্বয়ংক্রিয়ভাবে চালু হয়।",
+  "general.osd": "ভাষা ব্যাজ দেখান",
+  "general.osd.desc": "টেক্সট কার্সারের পাশে নতুন ভাষা অল্প সময়ের জন্য দেখান।",
+  "general.tap": "ট্যাপের সময়সীমা",
+  "general.tap.desc": "Shift, Ctrl, Alt বা Win কী এই সময়ের মধ্যে ছেড়ে দিলেই কেবল ট্যাপ হিসেবে গণ্য হয়।",
+  "general.winkeys": "Windows-এর বিল্ট-ইন হটকি",
+  "general.winkeys.desc": "এখানে Ctrl+Shift বা Alt+Shift ব্যবহার করলে Windows-এ সেগুলো বন্ধ করুন।",
+  "general.winkeys.open": "খুলুন",
+
+  "appearance.title": "চেহারা",
+  "appearance.theme": "থিম",
+  "theme.system": "সিস্টেম",
+  "theme.light": "হালকা",
+  "theme.dark": "গাঢ়",
+  "appearance.scale": "ইন্টারফেসের আকার",
+  "appearance.language": "ইন্টারফেসের ভাষা",
+  "language.system": "Windows অনুযায়ী",
+  "language.add": "অনুবাদ যোগ করুন…",
+
+  "footer.folder": "সেটিংস ফোল্ডার খুলুন",
+
+  "dialog.add": "শর্টকাট যোগ করুন",
+  "dialog.edit": "শর্টকাট সম্পাদনা",
+  "dialog.key": "শর্টকাট",
+  "dialog.press": "একটি কী বা কী সমন্বয় চাপুন…",
+  "dialog.hint": "একটি কী বা একসাথে কয়েকটি কী চাপুন, তারপর ছেড়ে দিন। যেমন CapsLock, Ctrl+Space, ` বা Right Shift একবার ট্যাপ। Esc চাপলে বাতিল হয়।",
+  "dialog.record": "আবার রেকর্ড করুন",
+  "dialog.action": "চাপলে",
+  "dialog.suppress": "কী আটকে দিন",
+  "dialog.suppress.desc": "অন্য অ্যাপ এটি পাবে না। প্রস্তাবিত।",
+  "dialog.save": "সংরক্ষণ",
+  "dialog.cancel": "বাতিল",
+  "dialog.nokey": "আগে একটি শর্টকাট রেকর্ড করুন।",
+
+  "warn.winconflict": "Windows-ও এই সমন্বয় ব্যবহার করে। Windows হটকি বন্ধ করুন, না হলে ভাষা দুবার বদলাবে।",
+  "warn.grave": "` কী ` টাইপ করার বদলে ভাষা বদলাবে। আপনি প্রায়ই ` টাইপ করলে “কী আটকে দিন” বন্ধ করুন বা অন্য কী বেছে নিন।",
+  "warn.winspace": "Win+Space Windows ভাষা মেনুর বদলে এই অ্যাপ পরিচালনা করবে।"
+}

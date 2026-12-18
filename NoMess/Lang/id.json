@@ -1,0 +1,68 @@
+{
+  "_name": "Bahasa Indonesia",
+  "_font": "Segoe UI",
+  "_rtl": "false",
+
+  "app.tagline": "Ganti bahasa keyboard dengan tombol pilihan Anda.",
+  "header.enabled": "Aktif",
+  "header.paused": "Dijeda",
+
+  "tray.settings": "Pengaturan…",
+  "tray.pause": "Jeda",
+  "tray.exit": "Keluar",
+  "tray.paused": "Dijeda",
+
+  "shortcuts.title": "Pintasan",
+  "shortcuts.add": "Tambahkan pintasan",
+  "shortcuts.empty": "Belum ada pintasan. Tambahkan satu untuk mengganti bahasa sesuai cara Anda.",
+  "shortcuts.edit": "Edit",
+  "shortcuts.delete": "Hapus",
+  "shortcuts.passthrough": "Tombol tetap diteruskan ke aplikasi",
+
+  "action.toggle": "Ganti bahasa bergiliran",
+  "action.set": "Ganti ke {0}",
+  "trigger.tap": "Ketuk",
+
+  "cycle.title": "Bahasa untuk digilir",
+  "cycle.desc": "“Ganti bahasa bergiliran” berpindah di antara bahasa yang diaktifkan di sini.",
+
+  "general.title": "Umum",
+  "general.startup": "Mulai bersama Windows",
+  "general.startup.desc": "Jalankan di area pemberitahuan secara otomatis saat Anda masuk.",
+  "general.osd": "Tampilkan lencana bahasa",
+  "general.osd.desc": "Tampilkan bahasa baru sebentar di samping kursor teks.",
+  "general.tap": "Batas waktu ketuk",
+  "general.tap.desc": "Tombol Shift, Ctrl, Alt, atau Win dihitung sebagai ketukan hanya jika dilepas dalam waktu ini.",
+  "general.winkeys": "Tombol pintas bawaan Windows",
+  "general.winkeys.desc": "Jika Anda menggunakan ulang Ctrl+Shift atau Alt+Shift di sini, nonaktifkan di Windows.",
+  "general.winkeys.open": "Buka",
+
+  "appearance.title": "Tampilan",
+  "appearance.theme": "Tema",
+  "theme.system": "Sistem",
+  "theme.light": "Terang",
+  "theme.dark": "Gelap",
+  "appearance.scale": "Ukuran antarmuka",
+  "appearance.language": "Bahasa antarmuka",
+  "language.system": "Sesuai Windows",
+  "language.add": "Tambahkan terjemahan…",
+
+  "footer.folder": "Buka folder pengaturan",
+
+  "dialog.add": "Tambahkan pintasan",
+  "dialog.edit": "Edit pintasan",
+  "dialog.key": "Pintasan",
+  "dialog.press": "Tekan tombol atau kombinasi tombol…",
+  "dialog.hint": "Tekan satu tombol atau beberapa sekaligus, lalu lepaskan. Misalnya CapsLock, Ctrl+Space, ` atau satu ketukan Right Shift. Esc untuk membatalkan.",
+  "dialog.record": "Rekam ulang",
+  "dialog.action": "Saat ditekan",
+  "dialog.suppress": "Blokir tombol",
+  "dialog.suppress.desc": "Aplikasi lain tidak akan menerimanya. Disarankan.",
+  "dialog.save": "Simpan",
+  "dialog.cancel": "Batal",
+  "dialog.nokey": "Rekam pintasan terlebih dahulu.",
+
+  "warn.winconflict": "Windows juga menggunakan kombinasi ini. Nonaktifkan tombol pintas Windows, atau bahasa akan berganti dua kali.",
+  "warn.grave": "Tombol ` akan mengganti bahasa alih-alih mengetik `. Nonaktifkan “Blokir tombol” atau pilih tombol lain jika Anda sering mengetik `.",
+  "warn.winspace": "Win+Space akan ditangani oleh aplikasi ini, bukan oleh menu bahasa Windows."
+}

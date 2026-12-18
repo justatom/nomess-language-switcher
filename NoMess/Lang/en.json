@@ -1,0 +1,68 @@
+{
+  "_name": "English",
+  "_font": "Segoe UI",
+  "_rtl": "false",
+
+  "app.tagline": "Switch keyboard languages with keys you choose.",
+  "header.enabled": "On",
+  "header.paused": "Paused",
+
+  "tray.settings": "Settings…",
+  "tray.pause": "Pause",
+  "tray.exit": "Exit",
+  "tray.paused": "Paused",
+
+  "shortcuts.title": "Shortcuts",
+  "shortcuts.add": "Add shortcut",
+  "shortcuts.empty": "No shortcuts yet. Add one to switch languages your way.",
+  "shortcuts.edit": "Edit",
+  "shortcuts.delete": "Delete",
+  "shortcuts.passthrough": "Key still reaches apps",
+
+  "action.toggle": "Cycle languages",
+  "action.set": "Switch to {0}",
+  "trigger.tap": "Tap",
+
+  "cycle.title": "Languages to cycle",
+  "cycle.desc": "“Cycle languages” moves through the languages turned on here.",
+
+  "general.title": "General",
+  "general.startup": "Start with Windows",
+  "general.startup.desc": "Run in the notification area automatically when you sign in.",
+  "general.osd": "Show language badge",
+  "general.osd.desc": "Briefly show the new language next to the text cursor.",
+  "general.tap": "Tap time limit",
+  "general.tap.desc": "A Shift, Ctrl, Alt or Win key counts as a tap only if released within this time.",
+  "general.winkeys": "Windows' built-in hotkeys",
+  "general.winkeys.desc": "If you reuse Ctrl+Shift or Alt+Shift here, turn them off in Windows.",
+  "general.winkeys.open": "Open",
+
+  "appearance.title": "Appearance",
+  "appearance.theme": "Theme",
+  "theme.system": "System",
+  "theme.light": "Light",
+  "theme.dark": "Dark",
+  "appearance.scale": "Interface size",
+  "appearance.language": "Interface language",
+  "language.system": "Match Windows",
+  "language.add": "Add a translation…",
+
+  "footer.folder": "Open settings folder",
+
+  "dialog.add": "Add shortcut",
+  "dialog.edit": "Edit shortcut",
+  "dialog.key": "Shortcut",
+  "dialog.press": "Press a key or key combination…",
+  "dialog.hint": "Press one key or several together, then release. For example CapsLock, Ctrl+Space, ` or a single tap of Right Shift. Esc cancels.",
+  "dialog.record": "Record again",
+  "dialog.action": "When pressed",
+  "dialog.suppress": "Swallow the key",
+  "dialog.suppress.desc": "Other apps won't receive it. Recommended.",
+  "dialog.save": "Save",
+  "dialog.cancel": "Cancel",
+  "dialog.nokey": "Record a shortcut first.",
+
+  "warn.winconflict": "Windows uses this combination too. Turn off the Windows hotkey, or the language will switch twice.",
+  "warn.grave": "The ` key will switch languages instead of typing `. Turn off “Swallow the key” or choose another key if you type ` often.",
+  "warn.winspace": "Win+Space will be handled by this app instead of the Windows language menu."
+}

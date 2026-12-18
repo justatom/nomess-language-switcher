@@ -1,0 +1,68 @@
+{
+  "_name": "Türkçe",
+  "_font": "Segoe UI",
+  "_rtl": "false",
+
+  "app.tagline": "Klavye dillerini seçtiğiniz tuşlarla değiştirin.",
+  "header.enabled": "Açık",
+  "header.paused": "Duraklatıldı",
+
+  "tray.settings": "Ayarlar…",
+  "tray.pause": "Duraklat",
+  "tray.exit": "Çıkış",
+  "tray.paused": "Duraklatıldı",
+
+  "shortcuts.title": "Kısayollar",
+  "shortcuts.add": "Kısayol ekle",
+  "shortcuts.empty": "Henüz kısayol yok. Dilleri istediğiniz gibi değiştirmek için bir tane ekleyin.",
+  "shortcuts.edit": "Düzenle",
+  "shortcuts.delete": "Sil",
+  "shortcuts.passthrough": "Tuş uygulamalara yine iletilir",
+
+  "action.toggle": "Diller arasında geçiş yap",
+  "action.set": "{0} diline geç",
+  "trigger.tap": "Bas",
+
+  "cycle.title": "Geçiş yapılacak diller",
+  "cycle.desc": "“Diller arasında geçiş yap”, burada açık olan diller arasında sırayla geçiş yapar.",
+
+  "general.title": "Genel",
+  "general.startup": "Windows ile başlat",
+  "general.startup.desc": "Oturum açtığınızda bildirim alanında otomatik olarak çalıştır.",
+  "general.osd": "Dil rozetini göster",
+  "general.osd.desc": "Yeni dili metin imlecinin yanında kısa süreliğine göster.",
+  "general.tap": "Basma süresi sınırı",
+  "general.tap.desc": "Shift, Ctrl, Alt veya Win tuşu yalnızca bu süre içinde bırakılırsa basma olarak sayılır.",
+  "general.winkeys": "Windows'un yerleşik kısayol tuşları",
+  "general.winkeys.desc": "Burada Ctrl+Shift veya Alt+Shift kullanıyorsanız bunları Windows'da kapatın.",
+  "general.winkeys.open": "Aç",
+
+  "appearance.title": "Görünüm",
+  "appearance.theme": "Tema",
+  "theme.system": "Sistem",
+  "theme.light": "Açık",
+  "theme.dark": "Koyu",
+  "appearance.scale": "Arayüz boyutu",
+  "appearance.language": "Arayüz dili",
+  "language.system": "Windows ile aynı",
+  "language.add": "Çeviri ekle…",
+
+  "footer.folder": "Ayarlar klasörünü aç",
+
+  "dialog.add": "Kısayol ekle",
+  "dialog.edit": "Kısayolu düzenle",
+  "dialog.key": "Kısayol",
+  "dialog.press": "Bir tuşa veya tuş bileşimine basın…",
+  "dialog.hint": "Bir tuşa veya birkaç tuşa birlikte basıp bırakın. Örneğin CapsLock, Ctrl+Space, ` ya da Right Shift'e bir kez basma. Esc iptal eder.",
+  "dialog.record": "Yeniden kaydet",
+  "dialog.action": "Basıldığında",
+  "dialog.suppress": "Tuşu engelle",
+  "dialog.suppress.desc": "Diğer uygulamalar bu tuşu almaz. Önerilir.",
+  "dialog.save": "Kaydet",
+  "dialog.cancel": "İptal",
+  "dialog.nokey": "Önce bir kısayol kaydedin.",
+
+  "warn.winconflict": "Windows da bu bileşimi kullanıyor. Windows kısayol tuşunu kapatın, aksi takdirde dil iki kez değişir.",
+  "warn.grave": "` tuşu ` yazmak yerine dili değiştirecek. Sık sık ` yazıyorsanız “Tuşu engelle” seçeneğini kapatın veya başka bir tuş seçin.",
+  "warn.winspace": "Win+Space, Windows dil menüsü yerine bu uygulama tarafından işlenecek."
+}

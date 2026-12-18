@@ -1,0 +1,68 @@
+{
+  "_name": "Polski",
+  "_font": "Segoe UI",
+  "_rtl": "false",
+
+  "app.tagline": "Przełączaj języki klawiatury wybranymi klawiszami.",
+  "header.enabled": "Włączone",
+  "header.paused": "Wstrzymane",
+
+  "tray.settings": "Ustawienia…",
+  "tray.pause": "Wstrzymaj",
+  "tray.exit": "Zakończ",
+  "tray.paused": "Wstrzymano",
+
+  "shortcuts.title": "Skróty",
+  "shortcuts.add": "Dodaj skrót",
+  "shortcuts.empty": "Brak skrótów. Dodaj skrót, aby przełączać języki po swojemu.",
+  "shortcuts.edit": "Edytuj",
+  "shortcuts.delete": "Usuń",
+  "shortcuts.passthrough": "Klawisz nadal trafia do aplikacji",
+
+  "action.toggle": "Przełączaj języki po kolei",
+  "action.set": "Przełącz na {0}",
+  "trigger.tap": "Naciśnij",
+
+  "cycle.title": "Języki do przełączania",
+  "cycle.desc": "Opcja „Przełączaj języki po kolei” przechodzi kolejno przez języki włączone tutaj.",
+
+  "general.title": "Ogólne",
+  "general.startup": "Uruchamiaj z systemem Windows",
+  "general.startup.desc": "Uruchamiaj automatycznie w obszarze powiadomień po zalogowaniu.",
+  "general.osd": "Pokazuj plakietkę języka",
+  "general.osd.desc": "Krótko pokazuj nowy język obok kursora tekstowego.",
+  "general.tap": "Limit czasu naciśnięcia",
+  "general.tap.desc": "Klawisz Shift, Ctrl, Alt lub Win jest liczony jako naciśnięcie tylko wtedy, gdy zostanie zwolniony w tym czasie.",
+  "general.winkeys": "Wbudowane skróty klawiaturowe systemu Windows",
+  "general.winkeys.desc": "Jeśli używasz tutaj Ctrl+Shift lub Alt+Shift, wyłącz je w systemie Windows.",
+  "general.winkeys.open": "Otwórz",
+
+  "appearance.title": "Wygląd",
+  "appearance.theme": "Motyw",
+  "theme.system": "Systemowy",
+  "theme.light": "Jasny",
+  "theme.dark": "Ciemny",
+  "appearance.scale": "Rozmiar interfejsu",
+  "appearance.language": "Język interfejsu",
+  "language.system": "Taki jak w systemie Windows",
+  "language.add": "Dodaj tłumaczenie…",
+
+  "footer.folder": "Otwórz folder ustawień",
+
+  "dialog.add": "Dodaj skrót",
+  "dialog.edit": "Edytuj skrót",
+  "dialog.key": "Skrót",
+  "dialog.press": "Naciśnij klawisz lub kombinację klawiszy…",
+  "dialog.hint": "Naciśnij jeden klawisz lub kilka jednocześnie, a następnie zwolnij. Na przykład CapsLock, Ctrl+Space, ` lub pojedyncze naciśnięcie Right Shift. Esc anuluje.",
+  "dialog.record": "Nagraj ponownie",
+  "dialog.action": "Po naciśnięciu",
+  "dialog.suppress": "Przechwytuj klawisz",
+  "dialog.suppress.desc": "Inne aplikacje go nie otrzymają. Zalecane.",
+  "dialog.save": "Zapisz",
+  "dialog.cancel": "Anuluj",
+  "dialog.nokey": "Najpierw nagraj skrót.",
+
+  "warn.winconflict": "System Windows też używa tej kombinacji. Wyłącz skrót systemu Windows, w przeciwnym razie język przełączy się dwukrotnie.",
+  "warn.grave": "Klawisz ` będzie przełączać język zamiast wpisywać `. Jeśli często wpisujesz `, wyłącz opcję „Przechwytuj klawisz” lub wybierz inny klawisz.",
+  "warn.winspace": "Kombinacja Win+Space będzie obsługiwana przez tę aplikację zamiast menu języków systemu Windows."
+}

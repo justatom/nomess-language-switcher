@@ -1,0 +1,68 @@
+{
+  "_name": "Filipino",
+  "_font": "Segoe UI",
+  "_rtl": "false",
+
+  "app.tagline": "Magpalit ng wika ng keyboard gamit ang mga key na pinili mo.",
+  "header.enabled": "Naka-on",
+  "header.paused": "Naka-pause",
+
+  "tray.settings": "Mga Setting…",
+  "tray.pause": "I-pause",
+  "tray.exit": "Lumabas",
+  "tray.paused": "Naka-pause",
+
+  "shortcuts.title": "Mga Shortcut",
+  "shortcuts.add": "Magdagdag ng shortcut",
+  "shortcuts.empty": "Wala pang shortcut. Magdagdag ng isa para magpalit ng wika sa paraang gusto mo.",
+  "shortcuts.edit": "I-edit",
+  "shortcuts.delete": "Tanggalin",
+  "shortcuts.passthrough": "Natatanggap pa rin ng mga app ang key",
+
+  "action.toggle": "Paikutin ang mga wika",
+  "action.set": "Lumipat sa {0}",
+  "trigger.tap": "I-tap",
+
+  "cycle.title": "Mga wikang iikutin",
+  "cycle.desc": "Ang “Paikutin ang mga wika” ay dumadaan sa mga wikang naka-on dito.",
+
+  "general.title": "Pangkalahatan",
+  "general.startup": "Magsimula kasabay ng Windows",
+  "general.startup.desc": "Awtomatikong tumakbo sa notification area kapag nag-sign in ka.",
+  "general.osd": "Ipakita ang badge ng wika",
+  "general.osd.desc": "Saglit na ipakita ang bagong wika sa tabi ng text cursor.",
+  "general.tap": "Limitasyon sa oras ng tap",
+  "general.tap.desc": "Itinuturing na tap ang Shift, Ctrl, Alt o Win key kung bibitawan lang ito sa loob ng oras na ito.",
+  "general.winkeys": "Mga built-in na hotkey ng Windows",
+  "general.winkeys.desc": "Kung gagamitin mo rito ang Ctrl+Shift o Alt+Shift, i-off ang mga ito sa Windows.",
+  "general.winkeys.open": "Buksan",
+
+  "appearance.title": "Hitsura",
+  "appearance.theme": "Tema",
+  "theme.system": "System",
+  "theme.light": "Maliwanag",
+  "theme.dark": "Madilim",
+  "appearance.scale": "Laki ng interface",
+  "appearance.language": "Wika ng interface",
+  "language.system": "Itugma sa Windows",
+  "language.add": "Magdagdag ng pagsasalin…",
+
+  "footer.folder": "Buksan ang folder ng mga setting",
+
+  "dialog.add": "Magdagdag ng shortcut",
+  "dialog.edit": "I-edit ang shortcut",
+  "dialog.key": "Shortcut",
+  "dialog.press": "Pumindot ng key o kumbinasyon ng key…",
+  "dialog.hint": "Pumindot ng isang key o ilang key nang sabay, pagkatapos ay bitawan. Halimbawa: CapsLock, Ctrl+Space, ` o isang tap ng Right Shift. Kinakansela ng Esc.",
+  "dialog.record": "I-record muli",
+  "dialog.action": "Kapag pinindot",
+  "dialog.suppress": "Harangin ang key",
+  "dialog.suppress.desc": "Hindi ito matatanggap ng ibang app. Inirerekomenda.",
+  "dialog.save": "I-save",
+  "dialog.cancel": "Kanselahin",
+  "dialog.nokey": "Mag-record muna ng shortcut.",
+
+  "warn.winconflict": "Ginagamit din ng Windows ang kumbinasyong ito. I-off ang hotkey ng Windows, kung hindi ay dalawang beses magpapalit ang wika.",
+  "warn.grave": "Magpapalit ng wika ang ` key sa halip na mag-type ng `. I-off ang “Harangin ang key” o pumili ng ibang key kung madalas kang mag-type ng `.",
+  "warn.winspace": "Ang Win+Space ay hahawakan ng app na ito sa halip na ng menu ng wika ng Windows."
+}

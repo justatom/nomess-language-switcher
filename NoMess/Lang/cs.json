@@ -1,0 +1,68 @@
+{
+  "_name": "Čeština",
+  "_font": "Segoe UI",
+  "_rtl": "false",
+
+  "app.tagline": "Přepínejte jazyky klávesnice klávesami podle svého výběru.",
+  "header.enabled": "Zapnuto",
+  "header.paused": "Pozastaveno",
+
+  "tray.settings": "Nastavení…",
+  "tray.pause": "Pozastavit",
+  "tray.exit": "Ukončit",
+  "tray.paused": "Pozastaveno",
+
+  "shortcuts.title": "Klávesové zkratky",
+  "shortcuts.add": "Přidat zkratku",
+  "shortcuts.empty": "Zatím tu nejsou žádné zkratky. Přidejte si nějakou a přepínejte jazyky po svém.",
+  "shortcuts.edit": "Upravit",
+  "shortcuts.delete": "Odstranit",
+  "shortcuts.passthrough": "Klávesa se stále předává aplikacím",
+
+  "action.toggle": "Přepínat jazyky dokola",
+  "action.set": "Přepnout na {0}",
+  "trigger.tap": "Stisk",
+
+  "cycle.title": "Jazyky pro přepínání dokola",
+  "cycle.desc": "Akce „Přepínat jazyky dokola“ postupně střídá jazyky zapnuté tady.",
+
+  "general.title": "Obecné",
+  "general.startup": "Spouštět při startu Windows",
+  "general.startup.desc": "Po přihlášení se automaticky spustí v oznamovací oblasti.",
+  "general.osd": "Zobrazovat štítek jazyka",
+  "general.osd.desc": "Krátce zobrazí nový jazyk vedle textového kurzoru.",
+  "general.tap": "Časový limit stisku",
+  "general.tap.desc": "Klávesa Shift, Ctrl, Alt nebo Win se počítá jako stisk, jen když ji uvolníte během této doby.",
+  "general.winkeys": "Integrované klávesové zkratky Windows",
+  "general.winkeys.desc": "Pokud tady používáte Ctrl+Shift nebo Alt+Shift, vypněte je ve Windows.",
+  "general.winkeys.open": "Otevřít",
+
+  "appearance.title": "Vzhled",
+  "appearance.theme": "Motiv",
+  "theme.system": "Systémový",
+  "theme.light": "Světlý",
+  "theme.dark": "Tmavý",
+  "appearance.scale": "Velikost rozhraní",
+  "appearance.language": "Jazyk rozhraní",
+  "language.system": "Podle Windows",
+  "language.add": "Přidat překlad…",
+
+  "footer.folder": "Otevřít složku s nastavením",
+
+  "dialog.add": "Přidat zkratku",
+  "dialog.edit": "Upravit zkratku",
+  "dialog.key": "Zkratka",
+  "dialog.press": "Stiskněte klávesu nebo kombinaci kláves…",
+  "dialog.hint": "Stiskněte jednu klávesu nebo několik najednou a pak je uvolněte. Například CapsLock, Ctrl+Space, ` nebo jeden stisk Right Shift. Esc zruší.",
+  "dialog.record": "Nahrát znovu",
+  "dialog.action": "Po stisknutí",
+  "dialog.suppress": "Zachytit klávesu",
+  "dialog.suppress.desc": "Ostatní aplikace ji nedostanou. Doporučeno.",
+  "dialog.save": "Uložit",
+  "dialog.cancel": "Zrušit",
+  "dialog.nokey": "Nejdřív nahrajte zkratku.",
+
+  "warn.winconflict": "Tuto kombinaci používá i Windows. Vypněte klávesovou zkratku Windows, jinak se jazyk přepne dvakrát.",
+  "warn.grave": "Klávesa ` bude místo psaní ` přepínat jazyk. Pokud ` píšete často, vypněte „Zachytit klávesu“ nebo zvolte jinou klávesu.",
+  "warn.winspace": "Win+Space bude místo jazykové nabídky Windows zpracovávat tato aplikace."
+}

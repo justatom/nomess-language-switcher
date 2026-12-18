@@ -1,0 +1,68 @@
+{
+  "_name": "繁體中文",
+  "_font": "Microsoft JhengHei UI",
+  "_rtl": "false",
+
+  "app.tagline": "使用您選擇的按鍵切換鍵盤語言。",
+  "header.enabled": "開啟",
+  "header.paused": "已暫停",
+
+  "tray.settings": "設定…",
+  "tray.pause": "暫停",
+  "tray.exit": "結束",
+  "tray.paused": "已暫停",
+
+  "shortcuts.title": "快速鍵",
+  "shortcuts.add": "新增快速鍵",
+  "shortcuts.empty": "尚無快速鍵。新增一個，以您的方式切換語言。",
+  "shortcuts.edit": "編輯",
+  "shortcuts.delete": "刪除",
+  "shortcuts.passthrough": "按鍵仍會傳送給應用程式",
+
+  "action.toggle": "循環切換語言",
+  "action.set": "切換為 {0}",
+  "trigger.tap": "輕按",
+
+  "cycle.title": "要循環切換的語言",
+  "cycle.desc": "「循環切換語言」會在此處開啟的語言之間依序切換。",
+
+  "general.title": "一般",
+  "general.startup": "隨 Windows 啟動",
+  "general.startup.desc": "登入時自動在通知區域中執行。",
+  "general.osd": "顯示語言標記",
+  "general.osd.desc": "在文字游標旁短暫顯示新語言。",
+  "general.tap": "輕按時限",
+  "general.tap.desc": "Shift、Ctrl、Alt 或 Win 鍵須在此時間內放開，才算是輕按。",
+  "general.winkeys": "Windows 內建快速鍵",
+  "general.winkeys.desc": "若在此處重複使用 Ctrl+Shift 或 Alt+Shift，請在 Windows 中將其關閉。",
+  "general.winkeys.open": "開啟",
+
+  "appearance.title": "外觀",
+  "appearance.theme": "佈景主題",
+  "theme.system": "系統",
+  "theme.light": "淺色",
+  "theme.dark": "深色",
+  "appearance.scale": "介面大小",
+  "appearance.language": "介面語言",
+  "language.system": "與 Windows 相同",
+  "language.add": "新增翻譯…",
+
+  "footer.folder": "開啟設定資料夾",
+
+  "dialog.add": "新增快速鍵",
+  "dialog.edit": "編輯快速鍵",
+  "dialog.key": "快速鍵",
+  "dialog.press": "請按下一個按鍵或組合鍵…",
+  "dialog.hint": "按下一個按鍵或同時按下多個按鍵，然後放開。例如 CapsLock、Ctrl+Space、` 或輕按一下 Right Shift。按 Esc 取消。",
+  "dialog.record": "重新錄製",
+  "dialog.action": "按下時",
+  "dialog.suppress": "攔截按鍵",
+  "dialog.suppress.desc": "其他應用程式不會收到此按鍵。建議使用。",
+  "dialog.save": "儲存",
+  "dialog.cancel": "取消",
+  "dialog.nokey": "請先錄製快速鍵。",
+
+  "warn.winconflict": "Windows 也使用此組合鍵。請關閉 Windows 快速鍵，否則語言會切換兩次。",
+  "warn.grave": "` 鍵將用來切換語言，而不會輸入 `。如果您經常輸入 `，請關閉「攔截按鍵」或選擇其他按鍵。",
+  "warn.winspace": "Win+Space 將由此應用程式處理，而不是開啟 Windows 語言選單。"
+}

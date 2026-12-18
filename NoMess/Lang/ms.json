@@ -1,0 +1,68 @@
+{
+  "_name": "Bahasa Melayu",
+  "_font": "Segoe UI",
+  "_rtl": "false",
+
+  "app.tagline": "Tukar bahasa papan kekunci dengan kekunci pilihan anda.",
+  "header.enabled": "Hidup",
+  "header.paused": "Dijeda",
+
+  "tray.settings": "Seting…",
+  "tray.pause": "Jeda",
+  "tray.exit": "Keluar",
+  "tray.paused": "Dijeda",
+
+  "shortcuts.title": "Pintasan",
+  "shortcuts.add": "Tambah pintasan",
+  "shortcuts.empty": "Belum ada pintasan. Tambah satu untuk menukar bahasa mengikut cara anda.",
+  "shortcuts.edit": "Edit",
+  "shortcuts.delete": "Padam",
+  "shortcuts.passthrough": "Kekunci masih dihantar ke aplikasi",
+
+  "action.toggle": "Kitar bahasa",
+  "action.set": "Tukar kepada {0}",
+  "trigger.tap": "Ketik",
+
+  "cycle.title": "Bahasa untuk dikitar",
+  "cycle.desc": "“Kitar bahasa” beralih antara bahasa yang dihidupkan di sini.",
+
+  "general.title": "Umum",
+  "general.startup": "Mula dengan Windows",
+  "general.startup.desc": "Jalankan dalam kawasan pemberitahuan secara automatik apabila anda daftar masuk.",
+  "general.osd": "Tunjukkan lencana bahasa",
+  "general.osd.desc": "Tunjukkan bahasa baharu seketika di sebelah kursor teks.",
+  "general.tap": "Had masa ketik",
+  "general.tap.desc": "Kekunci Shift, Ctrl, Alt atau Win dikira sebagai ketikan hanya jika dilepaskan dalam masa ini.",
+  "general.winkeys": "Kekunci panas terbina dalam Windows",
+  "general.winkeys.desc": "Jika anda menggunakan semula Ctrl+Shift atau Alt+Shift di sini, matikannya dalam Windows.",
+  "general.winkeys.open": "Buka",
+
+  "appearance.title": "Penampilan",
+  "appearance.theme": "Tema",
+  "theme.system": "Sistem",
+  "theme.light": "Cerah",
+  "theme.dark": "Gelap",
+  "appearance.scale": "Saiz antara muka",
+  "appearance.language": "Bahasa antara muka",
+  "language.system": "Ikut Windows",
+  "language.add": "Tambah terjemahan…",
+
+  "footer.folder": "Buka folder seting",
+
+  "dialog.add": "Tambah pintasan",
+  "dialog.edit": "Edit pintasan",
+  "dialog.key": "Pintasan",
+  "dialog.press": "Tekan kekunci atau gabungan kekunci…",
+  "dialog.hint": "Tekan satu kekunci atau beberapa serentak, kemudian lepaskan. Contohnya CapsLock, Ctrl+Space, ` atau satu ketikan Right Shift. Esc untuk membatalkan.",
+  "dialog.record": "Rakam semula",
+  "dialog.action": "Apabila ditekan",
+  "dialog.suppress": "Sekat kekunci",
+  "dialog.suppress.desc": "Aplikasi lain tidak akan menerimanya. Disyorkan.",
+  "dialog.save": "Simpan",
+  "dialog.cancel": "Batal",
+  "dialog.nokey": "Rakam pintasan dahulu.",
+
+  "warn.winconflict": "Windows juga menggunakan gabungan ini. Matikan kekunci panas Windows, atau bahasa akan bertukar dua kali.",
+  "warn.grave": "Kekunci ` akan menukar bahasa dan bukannya menaip `. Matikan “Sekat kekunci” atau pilih kekunci lain jika anda kerap menaip `.",
+  "warn.winspace": "Win+Space akan dikendalikan oleh aplikasi ini dan bukannya menu bahasa Windows."
+}

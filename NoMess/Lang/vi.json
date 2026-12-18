@@ -1,0 +1,68 @@
+{
+  "_name": "Tiếng Việt",
+  "_font": "Segoe UI",
+  "_rtl": "false",
+
+  "app.tagline": "Chuyển ngôn ngữ bàn phím bằng phím bạn chọn.",
+  "header.enabled": "Bật",
+  "header.paused": "Đã tạm dừng",
+
+  "tray.settings": "Cài đặt…",
+  "tray.pause": "Tạm dừng",
+  "tray.exit": "Thoát",
+  "tray.paused": "Đã tạm dừng",
+
+  "shortcuts.title": "Phím tắt",
+  "shortcuts.add": "Thêm phím tắt",
+  "shortcuts.empty": "Chưa có phím tắt nào. Thêm một phím tắt để chuyển ngôn ngữ theo cách của bạn.",
+  "shortcuts.edit": "Sửa",
+  "shortcuts.delete": "Xóa",
+  "shortcuts.passthrough": "Ứng dụng vẫn nhận được phím",
+
+  "action.toggle": "Xoay vòng ngôn ngữ",
+  "action.set": "Chuyển sang {0}",
+  "trigger.tap": "Nhấn",
+
+  "cycle.title": "Ngôn ngữ để xoay vòng",
+  "cycle.desc": "“Xoay vòng ngôn ngữ” lần lượt chuyển qua các ngôn ngữ được bật ở đây.",
+
+  "general.title": "Chung",
+  "general.startup": "Khởi động cùng Windows",
+  "general.startup.desc": "Tự động chạy trong vùng thông báo khi bạn đăng nhập.",
+  "general.osd": "Hiển thị nhãn ngôn ngữ",
+  "general.osd.desc": "Hiển thị nhanh ngôn ngữ mới cạnh con trỏ văn bản.",
+  "general.tap": "Giới hạn thời gian nhấn",
+  "general.tap.desc": "Phím Shift, Ctrl, Alt hoặc Win chỉ được tính là một lần nhấn nếu được thả ra trong thời gian này.",
+  "general.winkeys": "Phím nóng tích hợp của Windows",
+  "general.winkeys.desc": "Nếu bạn dùng lại Ctrl+Shift hoặc Alt+Shift ở đây, hãy tắt chúng trong Windows.",
+  "general.winkeys.open": "Mở",
+
+  "appearance.title": "Giao diện",
+  "appearance.theme": "Chủ đề",
+  "theme.system": "Hệ thống",
+  "theme.light": "Sáng",
+  "theme.dark": "Tối",
+  "appearance.scale": "Kích thước giao diện",
+  "appearance.language": "Ngôn ngữ giao diện",
+  "language.system": "Giống Windows",
+  "language.add": "Thêm bản dịch…",
+
+  "footer.folder": "Mở thư mục cài đặt",
+
+  "dialog.add": "Thêm phím tắt",
+  "dialog.edit": "Sửa phím tắt",
+  "dialog.key": "Phím tắt",
+  "dialog.press": "Nhấn một phím hoặc tổ hợp phím…",
+  "dialog.hint": "Nhấn một phím hoặc nhiều phím cùng lúc, rồi thả ra. Ví dụ CapsLock, Ctrl+Space, ` hoặc nhấn Right Shift một lần. Nhấn Esc để hủy.",
+  "dialog.record": "Ghi lại",
+  "dialog.action": "Khi nhấn",
+  "dialog.suppress": "Chặn phím",
+  "dialog.suppress.desc": "Các ứng dụng khác sẽ không nhận được phím. Nên dùng.",
+  "dialog.save": "Lưu",
+  "dialog.cancel": "Hủy",
+  "dialog.nokey": "Hãy ghi phím tắt trước.",
+
+  "warn.winconflict": "Windows cũng dùng tổ hợp này. Hãy tắt phím nóng của Windows, nếu không ngôn ngữ sẽ chuyển hai lần.",
+  "warn.grave": "Phím ` sẽ chuyển ngôn ngữ thay vì nhập `. Hãy tắt “Chặn phím” hoặc chọn phím khác nếu bạn thường nhập `.",
+  "warn.winspace": "Win+Space sẽ do ứng dụng này xử lý thay vì menu ngôn ngữ của Windows."
+}

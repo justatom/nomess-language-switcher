@@ -1,0 +1,11 @@
+# build output
+bin/
+obj/
+dist/
+*.user
+.vs/
+
+# runtime files written next to the exe
+NoMess.config.json
+LangKey.config.json
+NoMess.log

@@ -1,0 +1,68 @@
+{
+  "_name": "Italiano",
+  "_font": "Segoe UI",
+  "_rtl": "false",
+
+  "app.tagline": "Cambia la lingua della tastiera con i tasti che preferisci.",
+  "header.enabled": "Attivo",
+  "header.paused": "In pausa",
+
+  "tray.settings": "Impostazioni…",
+  "tray.pause": "Sospendi",
+  "tray.exit": "Esci",
+  "tray.paused": "In pausa",
+
+  "shortcuts.title": "Scelte rapide",
+  "shortcuts.add": "Aggiungi scelta rapida",
+  "shortcuts.empty": "Ancora nessuna scelta rapida. Aggiungine una per cambiare lingua a modo tuo.",
+  "shortcuts.edit": "Modifica",
+  "shortcuts.delete": "Elimina",
+  "shortcuts.passthrough": "Il tasto arriva comunque alle app",
+
+  "action.toggle": "Alterna le lingue",
+  "action.set": "Passa a {0}",
+  "trigger.tap": "Premi",
+
+  "cycle.title": "Lingue da alternare",
+  "cycle.desc": "«Alterna le lingue» passa in sequenza tra le lingue attivate qui.",
+
+  "general.title": "Generale",
+  "general.startup": "Avvia con Windows",
+  "general.startup.desc": "Esegui automaticamente nell'area di notifica all'accesso.",
+  "general.osd": "Mostra indicatore lingua",
+  "general.osd.desc": "Mostra brevemente la nuova lingua accanto al cursore di testo.",
+  "general.tap": "Tempo massimo pressione",
+  "general.tap.desc": "Un tasto Shift, Ctrl, Alt o Win conta come pressione solo se rilasciato entro questo tempo.",
+  "general.winkeys": "Tasti di scelta rapida integrati di Windows",
+  "general.winkeys.desc": "Se riutilizzi Ctrl+Shift o Alt+Shift qui, disattivali in Windows.",
+  "general.winkeys.open": "Apri",
+
+  "appearance.title": "Aspetto",
+  "appearance.theme": "Tema",
+  "theme.system": "Sistema",
+  "theme.light": "Chiaro",
+  "theme.dark": "Scuro",
+  "appearance.scale": "Dimensione interfaccia",
+  "appearance.language": "Lingua dell'interfaccia",
+  "language.system": "Come Windows",
+  "language.add": "Aggiungi una traduzione…",
+
+  "footer.folder": "Apri cartella impostazioni",
+
+  "dialog.add": "Aggiungi scelta rapida",
+  "dialog.edit": "Modifica scelta rapida",
+  "dialog.key": "Scelta rapida",
+  "dialog.press": "Premi un tasto o una combinazione di tasti…",
+  "dialog.hint": "Premi un tasto o più tasti insieme, poi rilascia. Ad esempio CapsLock, Ctrl+Space, ` o una singola pressione di Right Shift. Esc annulla.",
+  "dialog.record": "Registra di nuovo",
+  "dialog.action": "Alla pressione",
+  "dialog.suppress": "Blocca il tasto",
+  "dialog.suppress.desc": "Le altre app non lo riceveranno. Consigliato.",
+  "dialog.save": "Salva",
+  "dialog.cancel": "Annulla",
+  "dialog.nokey": "Registra prima una scelta rapida.",
+
+  "warn.winconflict": "Anche Windows usa questa combinazione. Disattiva il tasto di scelta rapida di Windows, altrimenti la lingua cambierà due volte.",
+  "warn.grave": "Il tasto ` cambierà lingua invece di digitare `. Disattiva «Blocca il tasto» o scegli un altro tasto se digiti spesso `.",
+  "warn.winspace": "Win+Space verrà gestito da questa app invece che dal menu delle lingue di Windows."
+}
